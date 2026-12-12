@@ -4,7 +4,9 @@ A deterministic reconciliation tool for a payment-processor balance export, a ba
 
 ![Reconciliation workbook and local review UI](docs/images/hero_preview.png)
 
-> **Video walkthrough (81s, narrated 1080p):** [samples/demo.mp4](samples/demo.mp4) — `recon demo` -> `recon review` -> `recon export` -> `recon audit verify PASS`.
+> **Video walkthrough (88s, narrated 1080p):** `recon demo` -> `recon review` -> `recon export` -> `recon audit verify PASS`. Also available as [samples/demo.mp4](samples/demo.mp4).
+
+https://github.com/user-attachments/assets/4940bee7-2a31-459d-8004-712b0973ef57
 
 ## Quickstart
 
@@ -100,10 +102,11 @@ The advisor only annotates exceptions that the deterministic engine has already 
 | Google Gemini | `gemini` | [`gemini-4-hydrogen`](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | Verified (20/20 valid suggestions) |
 | OpenAI | `openai_compat`, `compat_profile = "openai"` | `gpt-4o-mini` | Verified (20/20 valid suggestions) |
 | DeepSeek | `openai_compat`, `compat_profile = "deepseek"` | `deepseek-chat` | 19/20 valid; 1 rejected by schema validation |
-| Anthropic | `anthropic` | - | Offline-tested only |
+| Anthropic (native SDK) | `anthropic` | - (separate path from the OpenRouter row below) | Offline-tested only |
+| Anthropic Claude via OpenRouter | `openai_compat`, `compat_profile = "openrouter"` | `anthropic/claude-sonnet-4.5`, `anthropic/claude-sonnet-5.5` | Verified (20/20 valid suggestions each) |
 | Other OpenAI-compatible endpoints | `openai_compat`, `compat_profile = "generic"` | - | Requires the endpoint to support the selected `response_format` |
 
-Real providers need the optional SDKs (`pip install ".[llm]"`) and an API key in the process environment: `GEMINI_API_KEY`, `OPENAI_API_KEY` (also used for DeepSeek and other compatible endpoints) or `ANTHROPIC_API_KEY`. `RECON_ADVISOR` overrides the configured provider. **The tool does not read `.env` files**; set the variable in the shell that runs `recon`, for example:
+Real providers need the optional SDKs (`pip install ".[llm]"`) and an API key in the process environment: `GEMINI_API_KEY`, `OPENAI_API_KEY` (also used for DeepSeek, OpenRouter and other compatible endpoints) or `ANTHROPIC_API_KEY`. `RECON_ADVISOR` overrides the configured provider. **The tool does not read `.env` files**; set the variable in the shell that runs `recon`, for example:
 
 ```powershell
 $env:OPENAI_API_KEY = Read-Host "OpenAI API key"
@@ -115,6 +118,8 @@ recon demo
 read -rs OPENAI_API_KEY && export OPENAI_API_KEY
 RECON_ADVISOR=openai_compat recon demo
 ```
+
+For OpenRouter, put your OpenRouter key in `OPENAI_API_KEY`, set `compat_profile = "openrouter"` in `[advisor]` (or `OPENAI_COMPAT_PROFILE=openrouter`) and name the model explicitly with `[advisor] model` or `OPENAI_MODEL`, for example `anthropic/claude-sonnet-4.5`. This profile has no default model.
 
 A missing SDK or key stops the run at start-up with exit code 1, before any run folder is created. Provider details are in [RUNBOOK.md](RUNBOOK.md#7-real-advisor-providers).
 

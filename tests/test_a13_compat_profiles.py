@@ -292,3 +292,66 @@ def test_finish_reason_length_alone_is_not_a_failure(tmp_path):
     assert summary["requested"] > 0
     assert (summary["suggested"], summary["invalid"], summary["error"]) == (summary["requested"], 0, 0)
     assert {t for t, _ in advisor_events(tmp_path / "state")} == {"ADVISOR_SUGGESTED"}
+
+
+# ---------------------------------------------------------------- openrouter profile (contract 11)
+
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_MODEL = "vendor/some-model"
+
+
+def test_openrouter_request_parameters():
+    model, params = call_profile("openrouter", model=OPENROUTER_MODEL)
+    assert model == params["model"] == OPENROUTER_MODEL
+    schema = params["response_format"]
+    assert schema["type"] == "json_schema"
+    assert schema["json_schema"]["name"] == "recon_advice" and schema["json_schema"]["strict"] is True
+    assert set(schema["json_schema"]["schema"]["properties"]) == FIVE_KEYS
+    assert params["max_tokens"] == 512 and "max_completion_tokens" not in params
+    # Contract 11 (revised after the first live run): openrouter sends no temperature and no identifying headers.
+    assert "temperature" not in params
+    assert not {"extra_headers", "default_headers", "headers"} & params.keys()
+    assert params["extra_body"] == {"provider": {"require_parameters": True}}
+    assert params["messages"][0]["content"] == openai_compat.system_prompt("generic")
+    assert openai_compat.request_params("openrouter", OPENROUTER_MODEL, SAMPLE_REQUEST) == params
+
+
+@pytest.mark.parametrize("profile", sorted(TABLE))
+def test_other_profiles_send_no_extra_body(profile):
+    assert "extra_body" not in call_profile(profile)[1]
+
+
+def test_openrouter_default_base_url_and_priority(monkeypatch):
+    assert openai_compat.resolve_settings(OPENROUTER_MODEL, None, "openrouter") == (
+        "openrouter", OPENROUTER_MODEL, OPENROUTER_URL)
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://env.example/v1")
+    monkeypatch.setenv("OPENAI_MODEL", "env/model")
+    assert openai_compat.resolve_settings(None, None, "openrouter")[1:] == ("env/model", "https://env.example/v1")
+    assert openai_compat.resolve_settings("cfg/model", "https://cfg.example/v1", "openrouter")[1:] == (
+        "cfg/model", "https://cfg.example/v1")
+    monkeypatch.setenv("OPENAI_COMPAT_PROFILE", "openrouter")
+    assert openai_compat.resolve_settings(OPENROUTER_MODEL, None, None)[0] == "openrouter"
+    assert openai_compat.resolve_settings(OPENROUTER_MODEL, None, "generic")[0] == "generic"
+
+
+def test_openrouter_client_construction(recorded_openai_client):
+    model, _ = openai_compat.make_transport(OPENROUTER_MODEL, 17, profile="openrouter")
+    (kwargs,) = recorded_openai_client
+    assert model == OPENROUTER_MODEL
+    assert kwargs["base_url"] == OPENROUTER_URL and kwargs["max_retries"] == 0 and kwargs["timeout"] == 17.0
+
+
+def test_openrouter_without_model_exits_1(recorded_openai_client, tmp_path):
+    """No default model for openrouter: startup fails with exit 1 and no run directory; no request is sent."""
+    rc, outcome, err = run_case(tmp_path, 'provider = "openai_compat"\ncompat_profile = "openrouter"\n')
+    assert rc == 1, err
+    assert "model" in err.lower() and "Traceback" not in err
+    assert not (tmp_path / "runs").exists() or not any((tmp_path / "runs").iterdir())
+
+
+def test_openrouter_without_model_is_config_error_without_package(monkeypatch):
+    """resolve_settings rejects openrouter without a model before any package import."""
+    import sys
+    monkeypatch.setitem(sys.modules, "openai", None)
+    with pytest.raises(openai_compat.OpenAICompatConfigError, match="model"):
+        openai_compat.resolve_settings(None, None, "openrouter")

@@ -16,13 +16,18 @@ PROVIDER = "openai_compat"
 DEFAULT_MODEL = "gpt-4o-mini"
 DEFAULT_PROFILE = "generic"
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 # Per-profile defaults (contract section 11, 3-R05).
 PROFILE_DEFAULTS: dict[str, dict[str, str | None]] = {
     "generic": {"model": DEFAULT_MODEL, "base_url": None},
     "openai": {"model": DEFAULT_MODEL, "base_url": None},
     "deepseek": {"model": "deepseek-chat", "base_url": DEEPSEEK_BASE_URL},
+    # No default model: it must come from config or OPENAI_MODEL.
+    "openrouter": {"model": None, "base_url": OPENROUTER_BASE_URL},
 }
+# Route only to backends that honour every request parameter (response_format included).
+OPENROUTER_EXTRA_BODY: dict[str, Any] = {"provider": {"require_parameters": True}}
 PROFILES = tuple(PROFILE_DEFAULTS)
 
 # JSON mode needs the word "json" and an example in the prompt; placeholders only, no amounts.
@@ -96,11 +101,17 @@ def resolve_settings(
 ) -> tuple[str, str, str | None]:
     """Return (profile, model, base_url) by priority: config > environment > profile default.
 
-    Needs neither the openai package nor an API key.
+    Needs neither the openai package nor an API key. Raises OpenAICompatConfigError when the
+    profile has no default model and neither config nor OPENAI_MODEL provides one.
     """
     chosen_profile = resolve_profile(profile)
     defaults = PROFILE_DEFAULTS[chosen_profile]
-    chosen_model = _pick(model, "OPENAI_MODEL", defaults["model"]) or DEFAULT_MODEL
+    chosen_model = _pick(model, "OPENAI_MODEL", defaults["model"])
+    if not chosen_model:
+        raise OpenAICompatConfigError(
+            f"advisor.compat_profile={chosen_profile!r} has no default model; "
+            "set advisor.model or the OPENAI_MODEL environment variable"
+        )
     resolved_url = _pick(base_url, "OPENAI_BASE_URL", defaults["base_url"])
     return chosen_profile, chosen_model, resolved_url
 
@@ -156,7 +167,12 @@ def request_params(profile: str, model: str, request: dict[str, Any]) -> dict[st
         params["max_completion_tokens"] = 4096
     else:
         params["max_tokens"] = 512
-        params["temperature"] = 0
+        if profile != "openrouter":
+            params["temperature"] = 0
+    if profile == "openrouter":
+        # temperature is omitted: with require_parameters, routes whose backends reject it
+        # would leave no provider. No identifying headers (HTTP-Referer, X-Title) are sent.
+        params["extra_body"] = json.loads(json.dumps(OPENROUTER_EXTRA_BODY))
     return params
 
 

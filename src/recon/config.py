@@ -111,7 +111,7 @@ class AdvisorConfig(_Strict):
     timeout_seconds: int = Field(default=20, ge=1, le=120, strict=True)
     model: str | None = None
     base_url: str | None = None
-    compat_profile: Literal["generic", "openai", "deepseek"] | None = None
+    compat_profile: Literal["generic", "openai", "deepseek", "openrouter"] | None = None
 
 
 class ReconConfig(_Strict):

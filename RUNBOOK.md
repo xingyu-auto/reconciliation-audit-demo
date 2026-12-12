@@ -121,8 +121,11 @@ The default `mock` provider needs nothing. For a real provider install the SDKs 
 | `generic` (default) | `json_schema` (strict) | `max_tokens=512`, `temperature=0` | `gpt-4o-mini` | SDK default |
 | `openai` | `json_schema` (strict) | `max_completion_tokens=4096`, no `temperature` | `gpt-4o-mini` | SDK default |
 | `deepseek` | `json_object` | `max_tokens=1024`, `temperature=0` | `deepseek-chat` | `https://api.deepseek.com` |
+| `openrouter` | `json_schema` (strict) | `max_tokens=512`, no `temperature` | none; set `model` or `OPENAI_MODEL` | `https://openrouter.ai/api/v1` |
 
 For `openai_compat`, `model`, `base_url` and `compat_profile` come from `[advisor]` first, then from `OPENAI_MODEL`, `OPENAI_BASE_URL` and `OPENAI_COMPAT_PROFILE`, then from the profile default. The `openai` profile suits reasoning models that reject `max_tokens`. Use a non-reasoning model with the `deepseek` profile. Other endpoints work only if they support the selected `response_format`.
+
+The `openrouter` profile also sends `extra_body={"provider": {"require_parameters": true}}`, so OpenRouter routes only to backends that support every request parameter, `response_format` included. It sends no `temperature` and no identifying headers such as `HTTP-Referer` or `X-Title`. It has no default model: without `[advisor] model` or `OPENAI_MODEL` the run stops at start-up with exit code 1. If none of the model's backends supports all parameters, OpenRouter answers 404; each request is logged as `LLM_ERROR` (`error:NotFoundError`) and reconciliation results are unaffected. To see which parameters a model's backends support, query OpenRouter's public `https://openrouter.ai/api/v1/models/<author>/<slug>/endpoints`. Claude through OpenRouter is a separate path from the native `anthropic` provider.
 
 `RECON_ADVISOR` (`mock`, `gemini`, `anthropic`, `openai_compat`) overrides `[advisor] provider`. Example in PowerShell:
 

@@ -41,4 +41,4 @@ include_text = false            # true: also send scrubbed, truncated memo/descr
 timeout_seconds = 20            # 1-120
 # model = "..."                 # ignored by the mock provider
 # base_url = "..."              # openai_compat only; env OPENAI_BASE_URL
-# compat_profile = "generic"    # openai_compat only: "generic", "openai" or "deepseek"
+# compat_profile = "generic"    # openai_compat only: "generic", "openai", "deepseek" or "openrouter"
