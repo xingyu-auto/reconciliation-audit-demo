@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}{{ exc.exception_id }} - Review{% endblock %}
+{% block content %}
+<p><a href="/">&larr; Back to exception list</a></p>
+{% if saved %}<div class="flash">Decision recorded to review log and audit chain.</div>{% endif %}
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+<div class="card">
+  <h2>Exception Evidence: {{ exc.exception_id }}</h2>
+  <table>
+    <tr><th style="width: 180px;">Priority</th><td><span class="badge pri-{{ exc.priority }}">{{ exc.priority }}</span></td></tr>
+    <tr><th>Type</th><td>{{ exc.exception_type }}</td></tr>
+    <tr><th>Layer / Rule</th><td>{{ exc.layer }} / {{ exc.rule }}</td></tr>
+    <tr><th>Diff</th><td class="mono">{{ exc.diff or "-" }}</td></tr>
+    {% if exc.detail %}
+    <tr><th>Rule Detail</th><td class="mono">{{ exc.detail }}</td></tr>
+    {% endif %}
+    {% if exc.proposed_adjustment %}
+    <tr>
+      <th>Proposed Adjustment</th>
+      <td class="mono">
+        {{ exc.proposed_adjustment.entry_date }} |
+        Dr {{ exc.proposed_adjustment.debit_account }} / Cr {{ exc.proposed_adjustment.credit_account }} |
+        Amount {{ exc.proposed_adjustment.amount }} |
+        Memo: {{ exc.proposed_adjustment.memo }}
+      </td>
+    </tr>
+    {% endif %}
+  </table>
+
+  <h3 style="font-size: 14px; margin-top: 16px;">Involved Components &amp; Source Records</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Component ID</th>
+        <th>Source</th>
+        <th>Kind</th>
+        <th>Date</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Raw Record</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for comp in components %}
+      <tr>
+        <td class="mono">{{ comp.component_id }}</td>
+        <td>{{ comp.source }}</td>
+        <td>{{ comp.kind or "-" }}</td>
+        <td class="mono">{{ comp.local_date or "-" }}</td>
+        <td class="mono">{{ comp.amount or "-" }}</td>
+        <td>{{ comp.status }} ({{ comp.rule }})</td>
+        <td class="mono">{{ comp.raw_summary }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if exc.candidates %}
+  <h3 style="font-size: 14px; margin-top: 16px;">Fuzzy Candidates</h3>
+  <table>
+    <thead><tr><th>Candidate Component ID</th><th>Score</th></tr></thead>
+    <tbody>
+      {% for cand in exc.candidates %}
+      <tr><td class="mono">{{ cand.component_id }}</td><td>{{ cand.score }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+<div class="card advisor-box">
+  <h2>AI Advisor Suggestion (Advisory Only — Does Not Pre-fill Decision)</h2>
+  {% if advice %}
+  <table>
+    <tr><th style="width: 180px;">Source</th><td><strong>{{ advice.source_label }}</strong> ({{ advice.prompt_version }})</td></tr>
+    <tr><th>Category</th><td>{{ advice.category }}</td></tr>
+    <tr><th>Suggested Action</th><td>{{ advice.suggested_action }}</td></tr>
+    <tr><th>Confidence</th><td>{{ advice.confidence }}</td></tr>
+    <tr><th>Explanation</th><td>{{ advice.explanation }}</td></tr>
+    <tr><th>Evidence Fields</th><td class="mono">{{ advice.evidence_fields }}</td></tr>
+  </table>
+  {% else %}
+  <p style="color: #666; margin: 0;">No AI suggestion available for this exception.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Record Human Decision</h2>
+  <form method="post" action="/exceptions/{{ exc.exception_id }}/decide">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-row">
+      <label for="reviewer">Reviewer Name (required)</label>
+      <input id="reviewer" name="reviewer" type="text" required value="" placeholder="e.g. Alice">
+    </div>
+    <div class="form-row">
+      <label for="decision">Decision (required)</label>
+      <select id="decision" name="decision" required>
+        <option value="" selected disabled>-- Select decision --</option>
+        {% if exc.proposed_adjustment %}
+        <option value="APPROVE_ADJUSTMENT">APPROVE_ADJUSTMENT (approve proposed adjustment {{ exc.proposed_adjustment.amount }})</option>
+        {% endif %}
+        <option value="ACCEPT_AS_IS">ACCEPT_AS_IS</option>
+        <option value="ESCALATE">ESCALATE</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="reason">Reason (required)</label>
+      <textarea id="reason" name="reason" rows="3" required placeholder="Enter review rationale..."></textarea>
+    </div>
+    <button type="submit">Submit Decision</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Decision History (Append-Only)</h2>
+  {% if history %}
+  <table>
+    <thead><tr><th>Seq</th><th>Decision</th><th>Reviewer</th><th>Reason</th><th>Timestamp (UTC)</th></tr></thead>
+    <tbody>
+      {% for h in history %}
+      <tr>
+        <td class="mono">{{ h.seq }}</td>
+        <td><span class="badge dec-{{ h.decision }}">{{ h.decision }}</span></td>
+        <td>{{ h.reviewer }}</td>
+        <td>{{ h.reason }}</td>
+        <td class="mono">{{ h.ts_utc }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color: #666; margin: 0;">No decisions recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LE401,2026-11-05,Payment,ch_r1,Vandelay Industries,Stripe Clearing,100.00,USD,Invoice 5001
+LE402,2026-11-07,Refund,re_r2,Vandelay Industries,Stripe Clearing,-40.00,USD,Partial refund
+LE403,2026-11-06,Payment,ch_d1,Kramerica,Stripe Clearing,100.00,USD,Invoice 5002
+LE404,2026-11-08,Journal,dp_d2,Kramerica,Stripe Clearing,-115.00,USD,Dispute 100.00 plus fee 15.00
+LE405,2026-11-09,Expense,po_R1,,Stripe Fees,-5.20,USD,Stripe fees for po_R1

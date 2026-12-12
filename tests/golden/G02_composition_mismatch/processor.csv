@@ -1,0 +1,3 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_c1,2026-11-10T15:00:00Z,charge,charge,100.00,2.00,98.00,usd,ch_c1,po_C1,,Globex LLC,INV-1001,Invoice 1001
+txn_pc1,2026-11-12T15:00:00Z,payout,payout,-97.00,0.00,-97.00,usd,po_C1,po_C1,2026-11-13,,,STRIPE PAYOUT

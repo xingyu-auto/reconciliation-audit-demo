@@ -1,0 +1,30 @@
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Secrets and local environment (the tool never reads .env, but keep keys out of git)
+.env
+.env.*
+
+# Runtime outputs and state
+output/
+*.db
+*.db-wal
+*.db-shm
+*.lock
+*.log
+*.tmp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+~$*
+*.swp

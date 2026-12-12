@@ -1,0 +1,3 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LL2,2026-11-01,Payment,ch_l2,Vandelay Industries,Stripe Clearing,50.00,USD,Invoice L2
+LL3,2026-11-02,Expense,po_L,,Stripe Fees,-4.50,USD,Stripe fees for po_L

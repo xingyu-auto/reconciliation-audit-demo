@@ -1,0 +1,131 @@
+{
+  "case": "G13b_r03_lookback_payout_missing",
+  "acceptance": [
+    "R03"
+  ],
+  "description": "contract-v1.6 1A-R03 control: same members as G13a but the po_L payout row is not in the file. txn_l1#fee is cut by its own date (PRE-5); the fee group keeps only txn_l2#fee (1.50) against Expense LL3 -4.50 -> AMOUNT_MISMATCH -3.00 (L2-3). No in-period payout component, so no composition item. One unrelated bank line (rent) is OUT_OF_SCOPE.",
+  "components": [
+    {
+      "id": "processor:txn_l1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-10-20",
+      "amount": "100.00",
+      "status": "OUT_OF_PERIOD",
+      "rule": "PRE-5",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_l1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-10-20",
+      "amount": "3.00",
+      "status": "OUT_OF_PERIOD",
+      "rule": "PRE-5",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_l2#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-01",
+      "amount": "50.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "l2",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_l2#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-01",
+      "amount": "1.50",
+      "status": "AMOUNT_MISMATCH",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "-3.00",
+      "flags": []
+    },
+    {
+      "id": "bank:BKR1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-11-03",
+      "amount": "-1500.00",
+      "status": "OUT_OF_SCOPE",
+      "rule": "L1-S",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LL2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-01",
+      "amount": "50.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "l2",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LL3",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-02",
+      "amount": "-4.50",
+      "status": "AMOUNT_MISMATCH",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "-3.00",
+      "flags": []
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "AMOUNT_MISMATCH",
+      "layer": "ledger",
+      "rule": "L2-3",
+      "component_ids": [
+        "ledger:LL3",
+        "processor:txn_l2#fee"
+      ],
+      "diff": "-3.00",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    }
+  ],
+  "summary": {
+    "counts_by_status": {
+      "AMOUNT_MISMATCH": 2,
+      "MATCHED_EXACT": 2,
+      "OUT_OF_PERIOD": 2,
+      "OUT_OF_SCOPE": 1
+    },
+    "exceptions": {
+      "count": 1,
+      "by_type": {
+        "AMOUNT_MISMATCH": 1
+      },
+      "net_diff": "-3.00",
+      "abs_diff": "3.00"
+    },
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 0,
+      "failed": 0,
+      "items": []
+    }
+  }
+}

@@ -1,0 +1,6 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_r1,2026-11-05T15:00:00Z,charge,charge,100.00,3.20,96.80,usd,ch_r1,po_R1,,Vandelay Industries,INV-5001,Invoice 5001
+txn_d1,2026-11-06T15:00:00Z,charge,charge,100.00,3.20,96.80,usd,ch_d1,po_R1,,Kramerica,INV-5002,Invoice 5002
+txn_r2,2026-11-07T15:00:00Z,refund,refund,-40.00,-1.20,-38.80,usd,re_r2,po_R1,,Vandelay Industries,INV-5001,Partial refund
+txn_d2,2026-11-08T15:00:00Z,adjustment,dispute,-100.00,15.00,-115.00,usd,dp_d2,po_R1,,Kramerica,INV-5002,Dispute with fee
+txn_pr,2026-11-09T15:00:00Z,payout,payout,-39.80,0.00,-39.80,usd,po_R1,po_R1,2026-11-10,,,STRIPE PAYOUT

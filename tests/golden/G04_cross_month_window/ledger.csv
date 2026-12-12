@@ -1,0 +1,6 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LE201,2026-11-28,Payment,ch_y1,Umbrella Corp,Stripe Clearing,200.00,USD,Invoice 3002
+LE202,2026-11-01,Payment,ch_s1,Umbrella Corp,Stripe Clearing,20.00,USD,Invoice 3001
+LE203,2026-11-29,Expense,po_Y1,,Stripe Fees,-6.98,USD,Stripe fees for po_Y1
+LE204,2026-11-30,Payment,ch_x1,Initrode,Stripe Clearing,50.00,USD,Invoice 3003
+LE205,2026-11-30,Expense,po_X1,,Stripe Fees,-1.75,USD,Stripe fees for po_X1

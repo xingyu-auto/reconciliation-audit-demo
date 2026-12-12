@@ -1,0 +1,5 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LE101,2026-11-10,Payment,ch_a1,Hooli Inc,Stripe Clearing,103.00,USD,Invoice 2001
+LE102,2026-11-10,Payment,ch_b1,Pied Piper,Stripe Clearing,87.50,USD,Invoice 2002
+LE103,2026-11-11,Expense,po_A100,,Stripe Fees,-3.00,USD,Stripe fees for po_A100
+LE104,2026-11-11,Expense,po_B085,,Stripe Fees,-2.50,USD,Stripe fees for po_B085

@@ -1,0 +1,3 @@
+adjustment_id,exception_id,entry_date,debit_account,credit_account,amount,memo,source_refs
+ADJ-54410e224214,EX-54410e224214,2026-11-23,Sales Refunds,Stripe Clearing,70.02,Refund re_0002,"[""processor:txn_0066#principal""]"
+ADJ-e336106b4d62,EX-e336106b4d62,2026-11-23,Stripe Fees,Stripe Clearing,37.04,Stripe fees for payout po_0016,"[""processor:txn_0055#fee"",""processor:txn_0056#fee""]"

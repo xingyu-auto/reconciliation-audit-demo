@@ -1,0 +1,35 @@
+{
+  "case": "G07_unrecorded_adjustments",
+  "acceptance": ["A2-5"],
+  "description": "Same processor/bank data as G06, but the ledger has only the two Payments. Refund, dispute and the fee group are unrecorded; each exception carries a proposed adjustment computed per spec 5 / contract 7: fees 5.20 (includes the returned -1.20), refund 40.00, dispute 115.00 (net, memo lists amount 100.00 + fee 15.00). Ledger coverage is declared through 2026-12-05 so these are not WINDOW_INCOMPLETE.",
+  "components": [
+    {"id": "processor:txn_r1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-05", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "r1", "diff": "", "flags": []},
+    {"id": "processor:txn_r1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-05", "amount": "3.20", "status": "FEE_UNRECORDED", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_d1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-06", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "d1", "diff": "", "flags": []},
+    {"id": "processor:txn_d1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-06", "amount": "3.20", "status": "FEE_UNRECORDED", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_r2#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-07", "amount": "-40.00", "status": "REFUND_UNRECORDED", "rule": "L2-R", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_r2#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-07", "amount": "-1.20", "status": "FEE_UNRECORDED", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_d2#dispute", "layer": "ledger", "kind": "dispute", "local_date": "2026-11-08", "amount": "-115.00", "status": "DISPUTE_UNRECORDED", "rule": "L2-R", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_pr#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-09", "amount": "-39.80", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "bank:BK401", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-10", "amount": "39.80", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "ledger:LE401", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-05", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "r1", "diff": "", "flags": []},
+    {"id": "ledger:LE403", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-06", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "d1", "diff": "", "flags": []}
+  ],
+  "exceptions": [
+    {"type": "FEE_UNRECORDED", "layer": "ledger", "rule": "L2-3", "component_ids": ["processor:txn_d1#fee", "processor:txn_r1#fee", "processor:txn_r2#fee"], "diff": "", "candidates": null, "detail": null,
+     "proposed_adjustment": {"entry_date": "2026-11-09", "debit_account": "Stripe Fees", "credit_account": "Stripe Clearing", "amount": "5.20", "memo": "Stripe fees for payout po_R1", "source_refs": ["processor:txn_d1#fee", "processor:txn_r1#fee", "processor:txn_r2#fee"]}},
+    {"type": "REFUND_UNRECORDED", "layer": "ledger", "rule": "L2-R", "component_ids": ["processor:txn_r2#principal"], "diff": "", "candidates": null, "detail": null,
+     "proposed_adjustment": {"entry_date": "2026-11-07", "debit_account": "Sales Refunds", "credit_account": "Stripe Clearing", "amount": "40.00", "memo": "Refund re_r2", "source_refs": ["processor:txn_r2#principal"]}},
+    {"type": "DISPUTE_UNRECORDED", "layer": "ledger", "rule": "L2-R", "component_ids": ["processor:txn_d2#dispute"], "diff": "", "candidates": null, "detail": null,
+     "proposed_adjustment": {"entry_date": "2026-11-08", "debit_account": "Chargeback Losses", "credit_account": "Stripe Clearing", "amount": "115.00", "memo": "Dispute dp_d2: amount 100.00 + fee 15.00", "source_refs": ["processor:txn_d2#dispute"]}}
+  ],
+  "summary": {
+    "counts_by_status": {"DISPUTE_UNRECORDED": 1, "FEE_UNRECORDED": 3, "MATCHED_EXACT": 6, "REFUND_UNRECORDED": 1},
+    "exceptions": {"count": 3, "by_type": {"DISPUTE_UNRECORDED": 1, "FEE_UNRECORDED": 1, "REFUND_UNRECORDED": 1}, "net_diff": "0.00", "abs_diff": "0.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pr#payout", "member_count": 4, "member_net_sum": "39.80", "payout_amount": "-39.80", "diff": "0.00", "result": "PASS"}
+    ]}
+  }
+}

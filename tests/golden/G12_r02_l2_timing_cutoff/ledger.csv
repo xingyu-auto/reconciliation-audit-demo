@@ -1,0 +1,7 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LG1,2026-12-01,Payment,INV-G,Wayne Enterprises,Stripe Clearing,100.00,USD,Invoice G
+LG2,2026-12-01,Expense,po_G,,Stripe Fees,-6.80,USD,Stripe fees for po_G
+LH1,2026-12-01,Payment,,Hooli,Stripe Clearing,75.00,USD,Card payment
+LP1,2026-12-02,Payment,INV-P,Stark Industries,Stripe Clearing,50.00,USD,Invoice P booked in full
+LK1,2026-11-26,Payment,ch_k1,Oscorp,Stripe Clearing,200.00,USD,Invoice K
+LK2,2026-12-01,Expense,po_K,,Stripe Fees,-6.00,USD,Stripe fees for po_K

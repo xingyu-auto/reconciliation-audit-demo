@@ -1,0 +1,40 @@
+{
+  "case": "G09_xlsx_cells",
+  "acceptance": ["A10"],
+  "description": "ledger.xlsx cell types per spec 3.5 (built with a repository-only tool, not shipped in this package). LE601: Excel datetime at midnight + float 120.10000000000001 -> 2026-11-20 / 120.10, matches. LE602: datetime 14:30 (WARN, date kept) + int 75 -> 75.00, matches. LE603: amount is a formula without cached value -> INVALID_RECORD, date kept, amount empty. LE604: float 33.004 is >= 1e-9 away from 33.00 -> INVALID_RECORD. LE606: bool in amount -> INVALID_RECORD. LE605: Expense with float -9.68 matches the fee group. ch_v3 / ch_v4 then have no ledger entry -> MISSING_IN_LEDGER.",
+  "components": [
+    {"id": "processor:txn_v1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-20", "amount": "120.10", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "v1", "diff": "", "flags": []},
+    {"id": "processor:txn_v1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-20", "amount": "3.78", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_v2#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-20", "amount": "75.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "v2", "diff": "", "flags": []},
+    {"id": "processor:txn_v2#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-20", "amount": "2.48", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_v3#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-20", "amount": "64.00", "status": "MISSING_IN_LEDGER", "rule": "L2-R", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_v3#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-20", "amount": "2.16", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_v4#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-20", "amount": "33.00", "status": "MISSING_IN_LEDGER", "rule": "L2-R", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_v4#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-20", "amount": "1.26", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_pv#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-21", "amount": "-282.42", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "bank:BK601", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-23", "amount": "282.42", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "ledger:LE601", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-20", "amount": "120.10", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "v1", "diff": "", "flags": []},
+    {"id": "ledger:LE602", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-20", "amount": "75.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "v2", "diff": "", "flags": []},
+    {"id": "ledger:LE603", "layer": "none", "kind": "", "local_date": "2026-11-20", "amount": "", "status": "INVALID_RECORD", "rule": "PRE-1", "group": null, "diff": "", "flags": []},
+    {"id": "ledger:LE604", "layer": "none", "kind": "", "local_date": "2026-11-20", "amount": "", "status": "INVALID_RECORD", "rule": "PRE-1", "group": null, "diff": "", "flags": []},
+    {"id": "ledger:LE605", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-21", "amount": "-9.68", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "ledger:LE606", "layer": "none", "kind": "", "local_date": "2026-11-20", "amount": "", "status": "INVALID_RECORD", "rule": "PRE-1", "group": null, "diff": "", "flags": []}
+  ],
+  "exceptions": [
+    {"type": "INVALID_RECORD", "layer": "none", "rule": "PRE-1", "component_ids": ["ledger:LE603"], "diff": "", "candidates": null, "proposed_adjustment": null, "detail": null},
+    {"type": "INVALID_RECORD", "layer": "none", "rule": "PRE-1", "component_ids": ["ledger:LE604"], "diff": "", "candidates": null, "proposed_adjustment": null, "detail": null},
+    {"type": "INVALID_RECORD", "layer": "none", "rule": "PRE-1", "component_ids": ["ledger:LE606"], "diff": "", "candidates": null, "proposed_adjustment": null, "detail": null},
+    {"type": "MISSING_IN_LEDGER", "layer": "ledger", "rule": "L2-R", "component_ids": ["processor:txn_v3#principal"], "diff": "", "candidates": null, "proposed_adjustment": null, "detail": null},
+    {"type": "MISSING_IN_LEDGER", "layer": "ledger", "rule": "L2-R", "component_ids": ["processor:txn_v4#principal"], "diff": "", "candidates": null, "proposed_adjustment": null, "detail": null}
+  ],
+  "summary": {
+    "counts_by_status": {"INVALID_RECORD": 3, "MATCHED_EXACT": 6, "MATCHED_GROUP": 5, "MISSING_IN_LEDGER": 2},
+    "exceptions": {"count": 5, "by_type": {"INVALID_RECORD": 3, "MISSING_IN_LEDGER": 2}, "net_diff": "0.00", "abs_diff": "0.00"},
+    "invalid_record_count": 3,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pv#payout", "member_count": 4, "member_net_sum": "282.42", "payout_amount": "-282.42", "diff": "0.00", "result": "PASS"}
+    ]}
+  },
+  "expected_warnings": ["LE602"]
+}

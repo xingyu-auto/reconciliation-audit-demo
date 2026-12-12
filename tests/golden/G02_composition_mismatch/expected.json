@@ -1,0 +1,27 @@
+{
+  "case": "G02_composition_mismatch",
+  "acceptance": ["A2-1"],
+  "description": "G01 with a wrong composition: charge 100.00 / fee 2.00 / net 98.00 while payout and bank stay at 97.00. Bank-layer rows must equal G01 exactly; the ledger side still matches (fee group 2.00); COMPOSITION_MISMATCH with diff = 97.00 - 98.00 = -1.00.",
+  "bank_layer_same_as": "G01_composition_ok",
+  "components": [
+    {"id": "processor:txn_c1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-10", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "charge", "diff": "", "flags": []},
+    {"id": "processor:txn_c1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-10", "amount": "2.00", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_pc1#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-12", "amount": "-97.00", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "bank:BK001", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-13", "amount": "97.00", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "ledger:LE001", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-10", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "charge", "diff": "", "flags": []},
+    {"id": "ledger:LE002", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-12", "amount": "-2.00", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []}
+  ],
+  "exceptions": [
+    {"type": "COMPOSITION_MISMATCH", "layer": "bank", "rule": "C-1", "component_ids": ["processor:txn_pc1#payout"], "diff": "-1.00", "candidates": null, "proposed_adjustment": null,
+     "detail": {"members": ["processor:txn_c1#principal"], "member_net_sum": "98.00", "payout_amount": "-97.00"}}
+  ],
+  "summary": {
+    "counts_by_status": {"MATCHED_EXACT": 4, "MATCHED_GROUP": 2},
+    "exceptions": {"count": 1, "by_type": {"COMPOSITION_MISMATCH": 1}, "net_diff": "-1.00", "abs_diff": "1.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 1, "items": [
+      {"payout_component": "processor:txn_pc1#payout", "member_count": 1, "member_net_sum": "98.00", "payout_amount": "-97.00", "diff": "-1.00", "result": "FAIL"}
+    ]}
+  }
+}

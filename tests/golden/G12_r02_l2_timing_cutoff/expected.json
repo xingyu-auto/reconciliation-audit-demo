@@ -1,0 +1,428 @@
+{
+  "case": "G12_r02_l2_timing_cutoff",
+  "acceptance": [
+    "R02"
+  ],
+  "description": "contract-v1.6 1A-R02: a second-layer match whose ledger entry is dated after the period becomes TIMING_CUTOFF with the rule that matched it, keeping match_group and flags. INV-G (g1+g2 = 100.00, LG1 2026-12-01) -> L2-2; po_G fee group 6.80 vs Expense LG2 2026-12-01 -> L2-3 (fee items take the payout date 11-30); h1 vs LH1 (no key, Hooli Inc ~ Hooli, 2026-12-01) -> L2-4. Mismatches keep their status: INV-P 30.00 vs LP1 50.00 (2026-12-02) -> PARTIAL_PAYMENT +20.00 (L2-2); po_K fee 6.10 vs LK2 -6.00 (2026-12-01) -> AMOUNT_MISMATCH +0.10 (L2-3). First layer is unchanged: payouts created 11-30 and banked 12-02 stay MATCHED_EXACT with cross_period.",
+  "components": [
+    {
+      "id": "processor:txn_g1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-28",
+      "amount": "60.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-2",
+      "group": "inv_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_g2#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-29",
+      "amount": "40.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-2",
+      "group": "inv_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "ledger:LG1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-12-01",
+      "amount": "100.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-2",
+      "group": "inv_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_g1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-28",
+      "amount": "2.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-3",
+      "group": "fees_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_g2#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-29",
+      "amount": "1.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-3",
+      "group": "fees_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_h1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-30",
+      "amount": "2.50",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-3",
+      "group": "fees_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_p1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-27",
+      "amount": "0.80",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-3",
+      "group": "fees_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_p2#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-27",
+      "amount": "0.50",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-3",
+      "group": "fees_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "ledger:LG2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-12-01",
+      "amount": "-6.80",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-3",
+      "group": "fees_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_h1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-30",
+      "amount": "75.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-4",
+      "group": "h1",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "ledger:LH1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-12-01",
+      "amount": "75.00",
+      "status": "TIMING_CUTOFF",
+      "rule": "L2-4",
+      "group": "h1",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_p1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-27",
+      "amount": "20.00",
+      "status": "PARTIAL_PAYMENT",
+      "rule": "L2-2",
+      "group": "inv_p",
+      "diff": "20.00",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_p2#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-27",
+      "amount": "10.00",
+      "status": "PARTIAL_PAYMENT",
+      "rule": "L2-2",
+      "group": "inv_p",
+      "diff": "20.00",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "ledger:LP1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-12-02",
+      "amount": "50.00",
+      "status": "PARTIAL_PAYMENT",
+      "rule": "L2-2",
+      "group": "inv_p",
+      "diff": "20.00",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_pg#payout",
+      "layer": "bank",
+      "kind": "payout",
+      "local_date": "2026-11-30",
+      "amount": "-198.20",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "bank:BKG1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-12-02",
+      "amount": "198.20",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout_g",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_k1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-26",
+      "amount": "200.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "k1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LK1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-26",
+      "amount": "200.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "k1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_k1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-26",
+      "amount": "6.10",
+      "status": "AMOUNT_MISMATCH",
+      "rule": "L2-3",
+      "group": "fees_k",
+      "diff": "0.10",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "ledger:LK2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-12-01",
+      "amount": "-6.00",
+      "status": "AMOUNT_MISMATCH",
+      "rule": "L2-3",
+      "group": "fees_k",
+      "diff": "0.10",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "processor:txn_pk#payout",
+      "layer": "bank",
+      "kind": "payout",
+      "local_date": "2026-11-30",
+      "amount": "-193.90",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout_k",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    },
+    {
+      "id": "bank:BKK1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-12-02",
+      "amount": "193.90",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout_k",
+      "diff": "",
+      "flags": [
+        "cross_period"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "TIMING_CUTOFF",
+      "layer": "ledger",
+      "rule": "L2-2",
+      "component_ids": [
+        "ledger:LG1",
+        "processor:txn_g1#principal",
+        "processor:txn_g2#principal"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "TIMING_CUTOFF",
+      "layer": "ledger",
+      "rule": "L2-3",
+      "component_ids": [
+        "ledger:LG2",
+        "processor:txn_g1#fee",
+        "processor:txn_g2#fee",
+        "processor:txn_h1#fee",
+        "processor:txn_p1#fee",
+        "processor:txn_p2#fee"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "TIMING_CUTOFF",
+      "layer": "ledger",
+      "rule": "L2-4",
+      "component_ids": [
+        "ledger:LH1",
+        "processor:txn_h1#principal"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "PARTIAL_PAYMENT",
+      "layer": "ledger",
+      "rule": "L2-2",
+      "component_ids": [
+        "ledger:LP1",
+        "processor:txn_p1#principal",
+        "processor:txn_p2#principal"
+      ],
+      "diff": "20.00",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "AMOUNT_MISMATCH",
+      "layer": "ledger",
+      "rule": "L2-3",
+      "component_ids": [
+        "ledger:LK2",
+        "processor:txn_k1#fee"
+      ],
+      "diff": "0.10",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    }
+  ],
+  "summary": {
+    "counts_by_status": {
+      "AMOUNT_MISMATCH": 2,
+      "MATCHED_EXACT": 6,
+      "PARTIAL_PAYMENT": 3,
+      "TIMING_CUTOFF": 11
+    },
+    "exceptions": {
+      "count": 5,
+      "by_type": {
+        "TIMING_CUTOFF": 3,
+        "PARTIAL_PAYMENT": 1,
+        "AMOUNT_MISMATCH": 1
+      },
+      "net_diff": "20.10",
+      "abs_diff": "20.10"
+    },
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 2,
+      "failed": 0,
+      "items": [
+        {
+          "payout_component": "processor:txn_pg#payout",
+          "member_count": 5,
+          "member_net_sum": "198.20",
+          "payout_amount": "-198.20",
+          "diff": "0.00",
+          "result": "PASS"
+        },
+        {
+          "payout_component": "processor:txn_pk#payout",
+          "member_count": 1,
+          "member_net_sum": "193.90",
+          "payout_amount": "-193.90",
+          "diff": "0.00",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

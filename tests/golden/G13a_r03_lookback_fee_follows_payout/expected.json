@@ -1,0 +1,135 @@
+{
+  "case": "G13a_r03_lookback_fee_follows_payout",
+  "acceptance": [
+    "R03"
+  ],
+  "description": "contract-v1.6 1A-R03: payout po_L (created 11-02, in file) contains txn_l1 created 10-20, before the lookback start 10-25. Its principal is OUT_OF_PERIOD (PRE-5), but its #fee is not cut: it joins the po_L fee group, so 3.00 + 1.50 = 4.50 matches Expense LL3 (L2-3, no flags: fee items take the payout date 11-02). Composition uses both members (net 145.50) and passes.",
+  "components": [
+    {
+      "id": "processor:txn_l1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-10-20",
+      "amount": "100.00",
+      "status": "OUT_OF_PERIOD",
+      "rule": "PRE-5",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_l1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-10-20",
+      "amount": "3.00",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_l2#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-01",
+      "amount": "50.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "l2",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_l2#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-01",
+      "amount": "1.50",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_pl#payout",
+      "layer": "bank",
+      "kind": "payout",
+      "local_date": "2026-11-02",
+      "amount": "-145.50",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "bank:BKL1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-11-04",
+      "amount": "145.50",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LL2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-01",
+      "amount": "50.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "l2",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LL3",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-02",
+      "amount": "-4.50",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    }
+  ],
+  "exceptions": [],
+  "summary": {
+    "counts_by_status": {
+      "MATCHED_EXACT": 4,
+      "MATCHED_GROUP": 3,
+      "OUT_OF_PERIOD": 1
+    },
+    "exceptions": {
+      "count": 0,
+      "by_type": {},
+      "net_diff": "0.00",
+      "abs_diff": "0.00"
+    },
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 1,
+      "failed": 0,
+      "items": [
+        {
+          "payout_component": "processor:txn_pl#payout",
+          "member_count": 2,
+          "member_net_sum": "145.50",
+          "payout_amount": "-145.50",
+          "diff": "0.00",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

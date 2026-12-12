@@ -1,0 +1,1019 @@
+{
+  "components": {
+    "bank:BR-0001": {
+      "match_group": "MG-76446606cc34",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0002": {
+      "match_group": "MG-6b23ae3a701d",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0003": {
+      "match_group": "MG-37324b30dc74",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0004": {
+      "match_group": "MG-d427f6bae77b",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0005": {
+      "match_group": "MG-e2293fc55689",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0006": {
+      "match_group": "MG-3282a725e283",
+      "status": "MATCHED_TOLERANCE"
+    },
+    "bank:BR-0007": {
+      "match_group": "MG-8d78acdf1374",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0008": {
+      "match_group": "MG-0c8d6feba8ad",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0009": {
+      "match_group": "",
+      "status": "MISSING_IN_PROCESSOR"
+    },
+    "bank:BR-0010": {
+      "match_group": "MG-d2900805ca43",
+      "status": "AMOUNT_MISMATCH"
+    },
+    "bank:BR-0011": {
+      "match_group": "MG-bbe4845ab0f8",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0012": {
+      "match_group": "MG-7445d18bbade",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0013": {
+      "match_group": "",
+      "status": "AMBIGUOUS"
+    },
+    "bank:BR-0014": {
+      "match_group": "",
+      "status": "AMBIGUOUS"
+    },
+    "bank:BR-0015": {
+      "match_group": "",
+      "status": "OUT_OF_SCOPE"
+    },
+    "bank:BR-0016": {
+      "match_group": "",
+      "status": "OUT_OF_SCOPE"
+    },
+    "bank:BR-0017": {
+      "match_group": "MG-447654ce7ed7",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0018": {
+      "match_group": "MG-f3b752657e87",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0019": {
+      "match_group": "MG-253e44734536",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0020": {
+      "match_group": "MG-1f47b7e63c6d",
+      "status": "MATCHED_EXACT"
+    },
+    "bank:BR-0021": {
+      "match_group": "MG-ae4542811f1e",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0001": {
+      "match_group": "MG-6fcac9c71e0b",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0002": {
+      "match_group": "MG-934485ae314e",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0003": {
+      "match_group": "MG-febc2fe8e03b",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0004": {
+      "match_group": "MG-f61936267260",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0005": {
+      "match_group": "MG-b92ebdfc9a8c",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0006": {
+      "match_group": "MG-d3bf7668cc83",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0007": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0008": {
+      "match_group": "MG-36ceecc5c975",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0009": {
+      "match_group": "MG-ebd63844af73",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0010": {
+      "match_group": "MG-463cb5df9188",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0011": {
+      "match_group": "MG-e5a271af5016",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0012": {
+      "match_group": "MG-7a7bd69b5359",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0013": {
+      "match_group": "MG-d27c531eba32",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0014": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0015": {
+      "match_group": "MG-42d215ab96dc",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0016": {
+      "match_group": "MG-3e9d9968f562",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0017": {
+      "match_group": "MG-6fc1f5d68ef9",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0018": {
+      "match_group": "MG-5832d5a02df0",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0019": {
+      "match_group": "MG-3782650346ab",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0020": {
+      "match_group": "MG-6c91f9fa508d",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0021": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0022": {
+      "match_group": "MG-79254b576081",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0023": {
+      "match_group": "MG-c71b5d3cb47c",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0024": {
+      "match_group": "MG-ad7a1cfcb4a5",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0025": {
+      "match_group": "MG-e442406551d6",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0026": {
+      "match_group": "MG-17cb9f21ebfc",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0027": {
+      "match_group": "MG-79d84663da06",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0028": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0029": {
+      "match_group": "MG-6b1f4fc8b8f7",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0030": {
+      "match_group": "MG-235f9507475c",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0031": {
+      "match_group": "MG-5dbc75f9307d",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0032": {
+      "match_group": "MG-a32cb3767d42",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0033": {
+      "match_group": "MG-7cd9a3234347",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0034": {
+      "match_group": "MG-718ca4534259",
+      "status": "TIMING_CUTOFF"
+    },
+    "ledger:LE-0035": {
+      "match_group": "MG-10eb24d56640",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0036": {
+      "match_group": "MG-932f7ce412f3",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0037": {
+      "match_group": "MG-0bce84bffa94",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0038": {
+      "match_group": "MG-0c90a84ef48b",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0039": {
+      "match_group": "MG-88c089a7c01f",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0040": {
+      "match_group": "MG-c4b3512bbacb",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0041": {
+      "match_group": "MG-3d414cd0bcc0",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0042": {
+      "match_group": "MG-50107367714e",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0043": {
+      "match_group": "MG-b13517dcc119",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0044": {
+      "match_group": "MG-c74d374fcaff",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0045": {
+      "match_group": "MG-2af01b60fd9a",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0046": {
+      "match_group": "MG-b47ea48087d1",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0047": {
+      "match_group": "MG-a6168d3331ea",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0048": {
+      "match_group": "MG-9c357f3bbfd3",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0049": {
+      "match_group": "MG-8710fc5e55b1",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0050": {
+      "match_group": "MG-b78b517241e5",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0051": {
+      "match_group": "MG-1a9edc1295d5",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0052": {
+      "match_group": "MG-ea9137bf62ea",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0053": {
+      "match_group": "MG-e7a3f023aced",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0054": {
+      "match_group": "MG-6a4e4eb55a62",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0055": {
+      "match_group": "MG-e6bea9db0dec",
+      "status": "AMOUNT_MISMATCH"
+    },
+    "ledger:LE-0056": {
+      "match_group": "MG-22302528de57",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0057": {
+      "match_group": "MG-96b90160b787",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0058": {
+      "match_group": "MG-b8fb1e7d6e9a",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0059": {
+      "match_group": "MG-a008211457c7",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0060": {
+      "match_group": "MG-34c7d1f0711a",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0061": {
+      "match_group": "MG-db6f50c1b9fa",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0062": {
+      "match_group": "MG-374beb7ac0cb",
+      "status": "MATCHED_TOLERANCE"
+    },
+    "ledger:LE-0063": {
+      "match_group": "MG-27a85e4a6ed4",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0064": {
+      "match_group": "MG-76ba1c6f3d5f",
+      "status": "PARTIAL_PAYMENT"
+    },
+    "ledger:LE-0065": {
+      "match_group": "MG-74ce697c29b7",
+      "status": "MATCHED_EXACT"
+    },
+    "ledger:LE-0066": {
+      "match_group": "",
+      "status": "DUPLICATE"
+    },
+    "ledger:LE-0067": {
+      "match_group": "",
+      "status": "MISSING_IN_PROCESSOR"
+    },
+    "ledger:LE-0068": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "ledger:LE-0069": {
+      "match_group": "",
+      "status": "MISSING_IN_PROCESSOR"
+    },
+    "ledger:LE-0070": {
+      "match_group": "",
+      "status": "CURRENCY_MISMATCH"
+    },
+    "ledger:LE-0071": {
+      "match_group": "",
+      "status": "INVALID_RECORD"
+    },
+    "ledger:LE-0072~5fcb963e": {
+      "match_group": "",
+      "status": "ID_CONFLICT"
+    },
+    "ledger:LE-0072~a5ac4b7d": {
+      "match_group": "",
+      "status": "ID_CONFLICT"
+    },
+    "processor:txn_0001#fee": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0001#principal": {
+      "match_group": "MG-6fcac9c71e0b",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0002#fee": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0002#principal": {
+      "match_group": "MG-934485ae314e",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0003#fee": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0003#principal": {
+      "match_group": "MG-febc2fe8e03b",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0004#fee": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0004#principal": {
+      "match_group": "MG-f61936267260",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0005#fee": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0005#principal": {
+      "match_group": "MG-b92ebdfc9a8c",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0006#fee": {
+      "match_group": "MG-5818672bfdbf",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0006#principal": {
+      "match_group": "MG-d3bf7668cc83",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0007#payout": {
+      "match_group": "MG-76446606cc34",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0008#fee": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0008#principal": {
+      "match_group": "MG-36ceecc5c975",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0009#fee": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0009#principal": {
+      "match_group": "MG-ebd63844af73",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0010#fee": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0010#principal": {
+      "match_group": "MG-463cb5df9188",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0011#fee": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0011#principal": {
+      "match_group": "MG-e5a271af5016",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0012#fee": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0012#principal": {
+      "match_group": "MG-7a7bd69b5359",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0013#fee": {
+      "match_group": "MG-cc8b4d11e436",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0013#principal": {
+      "match_group": "MG-d27c531eba32",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0014#payout": {
+      "match_group": "MG-6b23ae3a701d",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0015#fee": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0015#principal": {
+      "match_group": "MG-42d215ab96dc",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0016#fee": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0016#principal": {
+      "match_group": "MG-3e9d9968f562",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0017#fee": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0017#principal": {
+      "match_group": "MG-6fc1f5d68ef9",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0018#fee": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0018#principal": {
+      "match_group": "MG-5832d5a02df0",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0019#fee": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0019#principal": {
+      "match_group": "MG-3782650346ab",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0020#fee": {
+      "match_group": "MG-aed2a9907813",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0020#principal": {
+      "match_group": "MG-6c91f9fa508d",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0021#payout": {
+      "match_group": "MG-37324b30dc74",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0022#fee": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0022#principal": {
+      "match_group": "MG-79254b576081",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0023#fee": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0023#principal": {
+      "match_group": "MG-c71b5d3cb47c",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0024#fee": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0024#principal": {
+      "match_group": "MG-ad7a1cfcb4a5",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0025#fee": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0025#principal": {
+      "match_group": "MG-e442406551d6",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0026#fee": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0026#principal": {
+      "match_group": "MG-17cb9f21ebfc",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0027#fee": {
+      "match_group": "MG-0875b45c7a3e",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0027#principal": {
+      "match_group": "MG-79d84663da06",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0028#payout": {
+      "match_group": "MG-d427f6bae77b",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0029#fee": {
+      "match_group": "MG-235f9507475c",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0029#principal": {
+      "match_group": "MG-6b1f4fc8b8f7",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0030#payout": {
+      "match_group": "MG-e2293fc55689",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0031#fee": {
+      "match_group": "MG-a32cb3767d42",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0031#principal": {
+      "match_group": "MG-5dbc75f9307d",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0032#payout": {
+      "match_group": "MG-3282a725e283",
+      "status": "MATCHED_TOLERANCE"
+    },
+    "processor:txn_0033#fee": {
+      "match_group": "MG-10eb24d56640",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0033#principal": {
+      "match_group": "MG-7cd9a3234347",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0034#fee": {
+      "match_group": "MG-10eb24d56640",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0034#principal": {
+      "match_group": "MG-718ca4534259",
+      "status": "TIMING_CUTOFF"
+    },
+    "processor:txn_0035#payout": {
+      "match_group": "MG-8d78acdf1374",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0036#fee": {
+      "match_group": "",
+      "status": "OUT_OF_PERIOD"
+    },
+    "processor:txn_0036#principal": {
+      "match_group": "",
+      "status": "OUT_OF_PERIOD"
+    },
+    "processor:txn_0037#fee": {
+      "match_group": "",
+      "status": "OUT_OF_PERIOD"
+    },
+    "processor:txn_0037#principal": {
+      "match_group": "",
+      "status": "OUT_OF_PERIOD"
+    },
+    "processor:txn_0038#payout": {
+      "match_group": "MG-0c8d6feba8ad",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0039#fee": {
+      "match_group": "MG-0bce84bffa94",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0039#principal": {
+      "match_group": "MG-932f7ce412f3",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0040#fee": {
+      "match_group": "MG-0bce84bffa94",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0040#principal": {
+      "match_group": "",
+      "status": "MISSING_IN_LEDGER"
+    },
+    "processor:txn_0041#payout": {
+      "match_group": "",
+      "status": "MISSING_IN_BANK"
+    },
+    "processor:txn_0042#fee": {
+      "match_group": "MG-c4b3512bbacb",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0042#principal": {
+      "match_group": "MG-0c90a84ef48b",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0043#fee": {
+      "match_group": "MG-3d414cd0bcc0",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0043#principal": {
+      "match_group": "MG-88c089a7c01f",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0044#payout": {
+      "match_group": "MG-d2900805ca43",
+      "status": "AMOUNT_MISMATCH"
+    },
+    "processor:txn_0045#payout": {
+      "match_group": "MG-bbe4845ab0f8",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0046#fee": {
+      "match_group": "MG-b13517dcc119",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0046#principal": {
+      "match_group": "MG-50107367714e",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0047#payout": {
+      "match_group": "MG-7445d18bbade",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0048#fee": {
+      "match_group": "MG-b47ea48087d1",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0048#principal": {
+      "match_group": "MG-c74d374fcaff",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0049#fee": {
+      "match_group": "MG-a6168d3331ea",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0049#principal": {
+      "match_group": "MG-2af01b60fd9a",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0050#payout": {
+      "match_group": "",
+      "status": "AMBIGUOUS"
+    },
+    "processor:txn_0051#payout": {
+      "match_group": "",
+      "status": "AMBIGUOUS"
+    },
+    "processor:txn_0052#fee": {
+      "match_group": "MG-b78b517241e5",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0052#principal": {
+      "match_group": "MG-9c357f3bbfd3",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0053#fee": {
+      "match_group": "MG-b78b517241e5",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0053#principal": {
+      "match_group": "MG-8710fc5e55b1",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0054#payout": {
+      "match_group": "",
+      "status": "WINDOW_INCOMPLETE"
+    },
+    "processor:txn_0055#fee": {
+      "match_group": "MG-54e4b308fcd0",
+      "status": "FEE_UNRECORDED"
+    },
+    "processor:txn_0055#principal": {
+      "match_group": "MG-1a9edc1295d5",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0056#fee": {
+      "match_group": "MG-54e4b308fcd0",
+      "status": "FEE_UNRECORDED"
+    },
+    "processor:txn_0056#principal": {
+      "match_group": "MG-ea9137bf62ea",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0057#payout": {
+      "match_group": "MG-447654ce7ed7",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0058#fee": {
+      "match_group": "MG-e6bea9db0dec",
+      "status": "AMOUNT_MISMATCH"
+    },
+    "processor:txn_0058#principal": {
+      "match_group": "MG-e7a3f023aced",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0059#fee": {
+      "match_group": "MG-e6bea9db0dec",
+      "status": "AMOUNT_MISMATCH"
+    },
+    "processor:txn_0059#principal": {
+      "match_group": "MG-6a4e4eb55a62",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0060#payout": {
+      "match_group": "MG-f3b752657e87",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0061#fee": {
+      "match_group": "MG-a008211457c7",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0061#principal": {
+      "match_group": "MG-22302528de57",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0062#fee": {
+      "match_group": "MG-a008211457c7",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0062#principal": {
+      "match_group": "MG-96b90160b787",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0063#fee": {
+      "match_group": "MG-a008211457c7",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0063#principal": {
+      "match_group": "MG-b8fb1e7d6e9a",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0064#payout": {
+      "match_group": "MG-253e44734536",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0065#fee": {
+      "match_group": "MG-db6f50c1b9fa",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0065#principal": {
+      "match_group": "MG-34c7d1f0711a",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0066#principal": {
+      "match_group": "",
+      "status": "REFUND_UNRECORDED"
+    },
+    "processor:txn_0067#dispute": {
+      "match_group": "",
+      "status": "DISPUTE_UNRECORDED"
+    },
+    "processor:txn_0068#payout": {
+      "match_group": "MG-1f47b7e63c6d",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0069#fee": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0069#principal": {
+      "match_group": "MG-374beb7ac0cb",
+      "status": "MATCHED_TOLERANCE"
+    },
+    "processor:txn_0070#fee": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0070#principal": {
+      "match_group": "MG-27a85e4a6ed4",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0071#fee": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0071#principal": {
+      "match_group": "MG-27a85e4a6ed4",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0072#fee": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0072#principal": {
+      "match_group": "MG-76ba1c6f3d5f",
+      "status": "PARTIAL_PAYMENT"
+    },
+    "processor:txn_0073#fee": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0073#principal": {
+      "match_group": "MG-74ce697c29b7",
+      "status": "MATCHED_EXACT"
+    },
+    "processor:txn_0074#fee": {
+      "match_group": "MG-0aa77e84a656",
+      "status": "MATCHED_GROUP"
+    },
+    "processor:txn_0074#principal": {
+      "match_group": "",
+      "status": "MISSING_IN_LEDGER"
+    },
+    "processor:txn_0075#payout": {
+      "match_group": "MG-ae4542811f1e",
+      "status": "MATCHED_EXACT"
+    }
+  },
+  "contract_version": "contract-v1.6",
+  "generator_version": "gen-v1",
+  "params": {
+    "charges": 24,
+    "dense": false,
+    "payouts": 4,
+    "scenarios": true
+  },
+  "scenarios": {
+    "B-1": [
+      "processor:txn_0041#payout"
+    ],
+    "B-2": [
+      "bank:BR-0009"
+    ],
+    "B-3": [
+      "bank:BR-0010",
+      "bank:BR-0011",
+      "processor:txn_0044#payout",
+      "processor:txn_0045#payout"
+    ],
+    "B-4": [
+      "bank:BR-0012",
+      "processor:txn_0047#payout"
+    ],
+    "B-5": [
+      "bank:BR-0013",
+      "bank:BR-0014",
+      "processor:txn_0050#payout",
+      "processor:txn_0051#payout"
+    ],
+    "B-6": [
+      "processor:txn_0054#payout"
+    ],
+    "B-7": [
+      "bank:BR-0015",
+      "bank:BR-0016"
+    ],
+    "B-OK1": [
+      "bank:BR-0005",
+      "processor:txn_0030#payout"
+    ],
+    "B-OK2": [
+      "bank:BR-0006",
+      "processor:txn_0032#payout"
+    ],
+    "B-OK3": [
+      "bank:BR-0007",
+      "processor:txn_0035#payout"
+    ],
+    "B-OK4": [
+      "bank:BR-0008",
+      "processor:txn_0038#payout"
+    ],
+    "T-1": [
+      "processor:txn_0055#fee",
+      "processor:txn_0056#fee"
+    ],
+    "T-10": [
+      "ledger:LE-0034",
+      "processor:txn_0034#principal"
+    ],
+    "T-11": [
+      "ledger:LE-0070"
+    ],
+    "T-12": [
+      "ledger:LE-0071"
+    ],
+    "T-13": [
+      "ledger:LE-0072~5fcb963e",
+      "ledger:LE-0072~a5ac4b7d"
+    ],
+    "T-2": [
+      "ledger:LE-0055",
+      "processor:txn_0058#fee",
+      "processor:txn_0059#fee"
+    ],
+    "T-3": [
+      "processor:txn_0066#principal"
+    ],
+    "T-4": [
+      "processor:txn_0067#dispute"
+    ],
+    "T-5": [
+      "ledger:LE-0064",
+      "processor:txn_0072#principal"
+    ],
+    "T-6": [
+      "processor:txn_0040#principal"
+    ],
+    "T-7": [
+      "ledger:LE-0069"
+    ],
+    "T-8": [
+      "ledger:LE-0065",
+      "ledger:LE-0066",
+      "processor:txn_0073#principal"
+    ],
+    "T-9": [
+      "ledger:LE-0067",
+      "processor:txn_0074#principal"
+    ],
+    "T-OK1": [
+      "ledger:LE-0029",
+      "processor:txn_0029#principal"
+    ],
+    "T-OK2": [
+      "ledger:LE-0062",
+      "processor:txn_0069#principal"
+    ],
+    "T-OK3": [
+      "ledger:LE-0063",
+      "processor:txn_0070#principal",
+      "processor:txn_0071#principal"
+    ],
+    "T-OK4": [
+      "ledger:LE-0059",
+      "processor:txn_0061#fee",
+      "processor:txn_0062#fee",
+      "processor:txn_0063#fee"
+    ],
+    "T-OK5": [
+      "ledger:LE-0049",
+      "processor:txn_0053#principal"
+    ]
+  },
+  "seed": 42
+}

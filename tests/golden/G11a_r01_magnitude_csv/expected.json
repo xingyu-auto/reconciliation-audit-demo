@@ -1,0 +1,234 @@
+{
+  "case": "G11a_r01_magnitude_csv",
+  "acceptance": [
+    "R01"
+  ],
+  "description": "contract-v1.6 1A-R01 (revised cap): |amount| < 10^(15 - 2) = 10^13 for USD. A full charge/fee/payout flow at 9999999999999.99 (13 integer digits, 15 significant digits) reconciles normally and survives report.xlsx exactly. txn_m2 has fee = 10^13 and txn_m3 has net = 10^13 (each the only out-of-range column) -> INVALID_RECORD (PRE-1) as raw-row components with amount from the amount column; ledger LM3 (30-digit integer string), LM4 (10^15) and LM5 (exactly 10^13) -> INVALID_RECORD with amount left empty. The batch is not aborted (exit 0).",
+  "components": [
+    {
+      "id": "processor:txn_m1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-05",
+      "amount": "9999999999999.99",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "m1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-05",
+      "amount": "3.00",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_pm#payout",
+      "layer": "bank",
+      "kind": "payout",
+      "local_date": "2026-11-06",
+      "amount": "-9999999999996.99",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m2",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-07",
+      "amount": "100.00",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m3",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-07",
+      "amount": "50.00",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "bank:BKM1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-11-08",
+      "amount": "9999999999996.99",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-05",
+      "amount": "9999999999999.99",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "m1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-06",
+      "amount": "-3.00",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM3",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-09",
+      "amount": "",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM4",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-09",
+      "amount": "",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM5",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-09",
+      "amount": "",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "processor:txn_m2"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "processor:txn_m3"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "ledger:LM3"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "ledger:LM4"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "ledger:LM5"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    }
+  ],
+  "summary": {
+    "counts_by_status": {
+      "INVALID_RECORD": 5,
+      "MATCHED_EXACT": 4,
+      "MATCHED_GROUP": 2
+    },
+    "exceptions": {
+      "count": 5,
+      "by_type": {
+        "INVALID_RECORD": 5
+      },
+      "net_diff": "0.00",
+      "abs_diff": "0.00"
+    },
+    "invalid_record_count": 5,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 1,
+      "failed": 0,
+      "items": [
+        {
+          "payout_component": "processor:txn_pm#payout",
+          "member_count": 1,
+          "member_net_sum": "9999999999996.99",
+          "payout_amount": "-9999999999996.99",
+          "diff": "0.00",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

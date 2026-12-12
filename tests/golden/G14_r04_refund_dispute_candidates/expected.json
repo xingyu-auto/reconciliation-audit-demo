@@ -1,0 +1,288 @@
+{
+  "case": "G14_r04_refund_dispute_candidates",
+  "acceptance": [
+    "R04"
+  ],
+  "description": "contract-v1.6 1A-R04: REFUND_UNRECORDED and DISPUTE_UNRECORDED look for fuzzy candidates among remaining ledger rows of the same type (Refund / Journal), same amount bucket and date window. Refund txn_r1 (Initech Solutions, -40.00) gets LR1 (Initech Solution, -40.00, score 97); LR2 (Zorg Logistics) is below threshold. Dispute txn_d1 (Umbrella Health, net -115.00) gets LJ1 (Umbrela Health, -115.00, score 97). The ledger rows are MISSING_IN_PROCESSOR and list the processor side back. Names are plain words so raw and normalized token_sort_ratio agree.",
+  "components": [
+    {
+      "id": "processor:txn_c1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-09",
+      "amount": "200.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "c1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_c1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-09",
+      "amount": "6.00",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_r1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-10",
+      "amount": "-40.00",
+      "status": "REFUND_UNRECORDED",
+      "rule": "L2-R",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_r1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-10",
+      "amount": "-1.20",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_pr#payout",
+      "layer": "bank",
+      "kind": "payout",
+      "local_date": "2026-11-14",
+      "amount": "-155.20",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_d1#dispute",
+      "layer": "ledger",
+      "kind": "dispute",
+      "local_date": "2026-11-12",
+      "amount": "-115.00",
+      "status": "DISPUTE_UNRECORDED",
+      "rule": "L2-R",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "bank:BKR1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-11-16",
+      "amount": "155.20",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LC1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-09",
+      "amount": "200.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "c1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LE1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-14",
+      "amount": "-4.80",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LR1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-11",
+      "amount": "-40.00",
+      "status": "MISSING_IN_PROCESSOR",
+      "rule": "L2-R",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LR2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-11",
+      "amount": "-40.00",
+      "status": "MISSING_IN_PROCESSOR",
+      "rule": "L2-R",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LJ1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-13",
+      "amount": "-115.00",
+      "status": "MISSING_IN_PROCESSOR",
+      "rule": "L2-R",
+      "group": null,
+      "diff": "",
+      "flags": []
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "REFUND_UNRECORDED",
+      "layer": "ledger",
+      "rule": "L2-R",
+      "component_ids": [
+        "processor:txn_r1#principal"
+      ],
+      "diff": "",
+      "candidates": [
+        {
+          "component_id": "ledger:LR1",
+          "score": 97
+        }
+      ],
+      "detail": null,
+      "proposed_adjustment": {
+        "entry_date": "2026-11-10",
+        "debit_account": "Sales Refunds",
+        "credit_account": "Stripe Clearing",
+        "amount": "40.00",
+        "memo": "Refund re_r1",
+        "source_refs": [
+          "processor:txn_r1#principal"
+        ]
+      }
+    },
+    {
+      "type": "DISPUTE_UNRECORDED",
+      "layer": "ledger",
+      "rule": "L2-R",
+      "component_ids": [
+        "processor:txn_d1#dispute"
+      ],
+      "diff": "",
+      "candidates": [
+        {
+          "component_id": "ledger:LJ1",
+          "score": 97
+        }
+      ],
+      "detail": null,
+      "proposed_adjustment": {
+        "entry_date": "2026-11-12",
+        "debit_account": "Chargeback Losses",
+        "credit_account": "Stripe Clearing",
+        "amount": "115.00",
+        "memo": "Dispute dp_d1: amount 100.00 + fee 15.00",
+        "source_refs": [
+          "processor:txn_d1#dispute"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_IN_PROCESSOR",
+      "layer": "ledger",
+      "rule": "L2-R",
+      "component_ids": [
+        "ledger:LR1"
+      ],
+      "diff": "",
+      "candidates": [
+        {
+          "component_id": "processor:txn_r1#principal",
+          "score": 97
+        }
+      ],
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "MISSING_IN_PROCESSOR",
+      "layer": "ledger",
+      "rule": "L2-R",
+      "component_ids": [
+        "ledger:LR2"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "MISSING_IN_PROCESSOR",
+      "layer": "ledger",
+      "rule": "L2-R",
+      "component_ids": [
+        "ledger:LJ1"
+      ],
+      "diff": "",
+      "candidates": [
+        {
+          "component_id": "processor:txn_d1#dispute",
+          "score": 97
+        }
+      ],
+      "detail": null,
+      "proposed_adjustment": null
+    }
+  ],
+  "summary": {
+    "counts_by_status": {
+      "DISPUTE_UNRECORDED": 1,
+      "MATCHED_EXACT": 4,
+      "MATCHED_GROUP": 3,
+      "MISSING_IN_PROCESSOR": 3,
+      "REFUND_UNRECORDED": 1
+    },
+    "exceptions": {
+      "count": 5,
+      "by_type": {
+        "REFUND_UNRECORDED": 1,
+        "DISPUTE_UNRECORDED": 1,
+        "MISSING_IN_PROCESSOR": 3
+      },
+      "net_diff": "0.00",
+      "abs_diff": "0.00"
+    },
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 1,
+      "failed": 0,
+      "items": [
+        {
+          "payout_component": "processor:txn_pr#payout",
+          "member_count": 2,
+          "member_net_sum": "155.20",
+          "payout_amount": "-155.20",
+          "diff": "0.00",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

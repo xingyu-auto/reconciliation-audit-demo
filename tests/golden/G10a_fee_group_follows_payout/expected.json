@@ -1,0 +1,33 @@
+{
+  "case": "G10a_fee_group_follows_payout",
+  "acceptance": ["A2-3", "contract-v1.4"],
+  "description": "Contract v1.4 4.7: fee-group period ownership follows the payout. po_Q1 is created 2026-11-02 (in period) but both members are October charges (lookback window). Their principals have no ledger entries and are out of period -> OUT_OF_PERIOD. Their fee group is owned by the November payout and has no Expense -> FEE_UNRECORDED, adjustment dated at the payout (2026-11-02) for 3.20 + 1.75 = 4.95. po_N1 is an ordinary fully matched control.",
+  "components": [
+    {"id": "processor:txn_q1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-10-28", "amount": "100.00", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_q1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-10-28", "amount": "3.20", "status": "FEE_UNRECORDED", "rule": "L2-3", "group": "fees_q", "diff": "", "flags": []},
+    {"id": "processor:txn_q2#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-10-30", "amount": "50.00", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_q2#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-10-30", "amount": "1.75", "status": "FEE_UNRECORDED", "rule": "L2-3", "group": "fees_q", "diff": "", "flags": []},
+    {"id": "processor:txn_pq#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-02", "amount": "-145.05", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout_q", "diff": "", "flags": []},
+    {"id": "bank:BK701", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-03", "amount": "145.05", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout_q", "diff": "", "flags": []},
+    {"id": "processor:txn_n1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-10", "amount": "80.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "n1", "diff": "", "flags": []},
+    {"id": "processor:txn_n1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-10", "amount": "2.62", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees_n", "diff": "", "flags": []},
+    {"id": "processor:txn_pn#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-12", "amount": "-77.38", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout_n", "diff": "", "flags": []},
+    {"id": "bank:BK702", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-13", "amount": "77.38", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout_n", "diff": "", "flags": []},
+    {"id": "ledger:LE701", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-10", "amount": "80.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "n1", "diff": "", "flags": []},
+    {"id": "ledger:LE702", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-12", "amount": "-2.62", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees_n", "diff": "", "flags": []}
+  ],
+  "exceptions": [
+    {"type": "FEE_UNRECORDED", "layer": "ledger", "rule": "L2-3", "component_ids": ["processor:txn_q1#fee", "processor:txn_q2#fee"], "diff": "", "candidates": null, "detail": null,
+     "proposed_adjustment": {"entry_date": "2026-11-02", "debit_account": "Stripe Fees", "credit_account": "Stripe Clearing", "amount": "4.95", "memo": "Stripe fees for payout po_Q1", "source_refs": ["processor:txn_q1#fee", "processor:txn_q2#fee"]}}
+  ],
+  "summary": {
+    "counts_by_status": {"FEE_UNRECORDED": 2, "MATCHED_EXACT": 6, "MATCHED_GROUP": 2, "OUT_OF_PERIOD": 2},
+    "exceptions": {"count": 1, "by_type": {"FEE_UNRECORDED": 1}, "net_diff": "0.00", "abs_diff": "0.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 2, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pn#payout", "member_count": 1, "member_net_sum": "77.38", "payout_amount": "-77.38", "diff": "0.00", "result": "PASS"},
+      {"payout_component": "processor:txn_pq#payout", "member_count": 2, "member_net_sum": "145.05", "payout_amount": "-145.05", "diff": "0.00", "result": "PASS"}
+    ]}
+  }
+}

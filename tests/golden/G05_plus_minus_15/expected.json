@@ -1,0 +1,29 @@
+{
+  "case": "G05_plus_minus_15",
+  "acceptance": ["A2-4"],
+  "description": "Two L2-1 key matches with wrong ledger amounts: ch_m1 100.00 booked 115.00 (diff +15.00), ch_m2 100.00 booked 85.00 (diff -15.00). Summary: signed net diff 0.00, absolute diff 30.00.",
+  "components": [
+    {"id": "processor:txn_m1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-15", "amount": "100.00", "status": "AMOUNT_MISMATCH", "rule": "L2-1", "group": "m1", "diff": "15.00", "flags": []},
+    {"id": "processor:txn_m1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-15", "amount": "3.20", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_m2#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-15", "amount": "100.00", "status": "AMOUNT_MISMATCH", "rule": "L2-1", "group": "m2", "diff": "-15.00", "flags": []},
+    {"id": "processor:txn_m2#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-15", "amount": "3.20", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_pm#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-16", "amount": "-193.60", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "bank:BK301", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-17", "amount": "193.60", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "ledger:LE301", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-15", "amount": "115.00", "status": "AMOUNT_MISMATCH", "rule": "L2-1", "group": "m1", "diff": "15.00", "flags": []},
+    {"id": "ledger:LE302", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-15", "amount": "85.00", "status": "AMOUNT_MISMATCH", "rule": "L2-1", "group": "m2", "diff": "-15.00", "flags": []},
+    {"id": "ledger:LE303", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-16", "amount": "-6.40", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []}
+  ],
+  "exceptions": [
+    {"type": "AMOUNT_MISMATCH", "layer": "ledger", "rule": "L2-1", "component_ids": ["ledger:LE301", "processor:txn_m1#principal"], "diff": "15.00", "candidates": null, "proposed_adjustment": null, "detail": null},
+    {"type": "AMOUNT_MISMATCH", "layer": "ledger", "rule": "L2-1", "component_ids": ["ledger:LE302", "processor:txn_m2#principal"], "diff": "-15.00", "candidates": null, "proposed_adjustment": null, "detail": null}
+  ],
+  "summary": {
+    "counts_by_status": {"AMOUNT_MISMATCH": 4, "MATCHED_EXACT": 2, "MATCHED_GROUP": 3},
+    "exceptions": {"count": 2, "by_type": {"AMOUNT_MISMATCH": 2}, "net_diff": "0.00", "abs_diff": "30.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pm#payout", "member_count": 2, "member_net_sum": "193.60", "payout_amount": "-193.60", "diff": "0.00", "result": "PASS"}
+    ]}
+  }
+}

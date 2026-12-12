@@ -1,0 +1,4 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_m1,2026-10-20T15:00:00Z,charge,charge,100.00,3.00,97.00,usd,ch_m1,po_M,,Initrode,INV-M1,Invoice M1
+txn_m2,2026-11-01T15:00:00Z,charge,charge,50.00,1.50,48.50,usd,ch_m2,po_M,,Vandelay Industries,INV-M2,Invoice M2
+txn_m3,2026-11-03T15:00:00Z,charge,charge,70.00,2.00,68.00,usd,ch_m3,po_M,,Kramerica,INV-M3,Invoice M3

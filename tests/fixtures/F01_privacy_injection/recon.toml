@@ -1,0 +1,33 @@
+# Fixture for A9 (advisor privacy) and A12 (report text injection); not a golden case.
+settlement_currency = "usd"
+lookback_days = 7
+
+[period]
+start = "2026-11-01"
+end = "2026-11-30"
+timezone = "America/New_York"
+
+[inputs]
+processor = "processor.csv"
+bank = "bank.csv"
+ledger = "ledger.csv"
+
+[coverage]
+bank_covers_through = "2026-12-05"
+ledger_covers_through = "2026-12-05"
+
+[windows]
+bank_arrival_days = [0, 3]
+ledger_days = [-1, 3]
+
+[matching]
+amount_tolerance = "0.00"
+bank_keyword = "STRIPE"
+fuzzy_threshold = 85
+rounding = "ROUND_HALF_UP"
+
+[accounts]
+clearing = "Stripe Clearing"
+fees = "Stripe Fees"
+refunds = "Sales Refunds"
+chargebacks = "Chargeback Losses"

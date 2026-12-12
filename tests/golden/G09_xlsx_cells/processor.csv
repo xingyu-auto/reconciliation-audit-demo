@@ -1,0 +1,6 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_v1,2026-11-20T15:00:00Z,charge,charge,120.10,3.78,116.32,usd,ch_v1,po_V1,,Massive Dynamic,INV-7001,Invoice 7001
+txn_v2,2026-11-20T16:00:00Z,charge,charge,75.00,2.48,72.52,usd,ch_v2,po_V1,,Hooli Inc,INV-7002,Invoice 7002
+txn_v3,2026-11-20T17:00:00Z,charge,charge,64.00,2.16,61.84,usd,ch_v3,po_V1,,Aperture Science,INV-7003,Invoice 7003
+txn_v4,2026-11-20T18:00:00Z,charge,charge,33.00,1.26,31.74,usd,ch_v4,po_V1,,Gringotts,INV-7004,Invoice 7004
+txn_pv,2026-11-21T15:00:00Z,payout,payout,-282.42,0.00,-282.42,usd,po_V1,po_V1,2026-11-23,,,STRIPE PAYOUT

@@ -1,0 +1,4 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LE301,2026-11-15,Payment,ch_m1,Stark Industries,Stripe Clearing,115.00,USD,Invoice 4001
+LE302,2026-11-15,Payment,ch_m2,Wayne Enterprises,Stripe Clearing,85.00,USD,Invoice 4002
+LE303,2026-11-16,Expense,po_M1,,Stripe Fees,-6.40,USD,Stripe fees for po_M1

@@ -1,0 +1,31 @@
+{
+  "case": "G06_refund_dispute_signs",
+  "acceptance": ["A2-5"],
+  "description": "Sign boundaries, all matched. Refund -40.00 returns 1.20 of fee (fee -1.20, net -38.80). Dispute -100.00 with dispute fee 15.00 (net -115.00) matches the ledger Journal -115.00 (compare against net). Fee group = 3.20 + 3.20 + (-1.20) = 5.20 against Expense -5.20; the dispute fee is not part of the fee group. Payout = 96.80 + 96.80 - 38.80 - 115.00 = 39.80.",
+  "components": [
+    {"id": "processor:txn_r1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-05", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "r1", "diff": "", "flags": []},
+    {"id": "processor:txn_r1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-05", "amount": "3.20", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_d1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-06", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "d1", "diff": "", "flags": []},
+    {"id": "processor:txn_d1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-06", "amount": "3.20", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_r2#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-07", "amount": "-40.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "r2", "diff": "", "flags": []},
+    {"id": "processor:txn_r2#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-07", "amount": "-1.20", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_d2#dispute", "layer": "ledger", "kind": "dispute", "local_date": "2026-11-08", "amount": "-115.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "d2", "diff": "", "flags": []},
+    {"id": "processor:txn_pr#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-09", "amount": "-39.80", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "bank:BK401", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-10", "amount": "39.80", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "ledger:LE401", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-05", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "r1", "diff": "", "flags": []},
+    {"id": "ledger:LE402", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-07", "amount": "-40.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "r2", "diff": "", "flags": []},
+    {"id": "ledger:LE403", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-06", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "d1", "diff": "", "flags": []},
+    {"id": "ledger:LE404", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-08", "amount": "-115.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "d2", "diff": "", "flags": []},
+    {"id": "ledger:LE405", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-09", "amount": "-5.20", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []}
+  ],
+  "exceptions": [],
+  "summary": {
+    "counts_by_status": {"MATCHED_EXACT": 10, "MATCHED_GROUP": 4},
+    "exceptions": {"count": 0, "by_type": {}, "net_diff": "0.00", "abs_diff": "0.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pr#payout", "member_count": 4, "member_net_sum": "39.80", "payout_amount": "-39.80", "diff": "0.00", "result": "PASS"}
+    ]}
+  }
+}

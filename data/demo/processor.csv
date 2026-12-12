@@ -1,0 +1,76 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_0001,2026-11-01T15:00:00Z,charge,charge,85.56,2.78,82.78,usd,ch_0001,po_0001,,Yellowstone Tours,,Invoice 5506
+txn_0002,2026-11-01T15:00:00Z,charge,charge,385.79,11.49,374.30,usd,ch_0002,po_0001,,Yellowstone Tours,,Invoice 2679
+txn_0003,2026-11-02T15:00:00Z,charge,charge,103.31,3.30,100.01,usd,ch_0003,po_0001,,Alder Creek Bakery,,Invoice 2535
+txn_0004,2026-11-01T15:00:00Z,charge,charge,1344.75,39.30,1305.45,usd,ch_0004,po_0001,,Tidewater Charters,,Invoice 1434
+txn_0005,2026-11-02T15:00:00Z,charge,charge,597.87,17.64,580.23,usd,ch_0005,po_0001,,Oakbrook Tutoring,,Invoice 5557
+txn_0006,2026-11-01T15:00:00Z,charge,charge,1850.13,53.95,1796.18,usd,ch_0006,po_0001,,Northgate Fitness,,Invoice 6574
+txn_0007,2026-11-03T20:00:00Z,payout,payout,-4238.95,0.00,-4238.95,usd,po_0001,po_0001,2026-11-05,,,STRIPE PAYOUT
+txn_0008,2026-11-06T15:00:00Z,charge,charge,902.36,26.47,875.89,usd,ch_0007,po_0002,,Driftwood Dental,,Invoice 2519
+txn_0009,2026-11-05T15:00:00Z,charge,charge,961.04,28.17,932.87,usd,ch_0008,po_0002,,Lakeside Print Shop,,Invoice 5333
+txn_0010,2026-11-08T15:00:00Z,charge,charge,1425.68,41.64,1384.04,usd,ch_0009,po_0002,,Driftwood Dental,,Invoice 7201
+txn_0011,2026-11-09T15:00:00Z,charge,charge,788.54,23.17,765.37,usd,ch_0010,po_0002,,Upland Garden Supply,,Invoice 6925
+txn_0012,2026-11-05T15:00:00Z,charge,charge,140.12,4.36,135.76,usd,ch_0011,po_0002,,Valley Forge Plumbing,,Invoice 4733
+txn_0013,2026-11-05T15:00:00Z,charge,charge,630.24,18.58,611.66,usd,ch_0012,po_0002,,Driftwood Dental,,Invoice 7227
+txn_0014,2026-11-10T20:00:00Z,payout,payout,-4705.59,0.00,-4705.59,usd,po_0002,po_0002,2026-11-12,,,STRIPE PAYOUT
+txn_0015,2026-11-15T15:00:00Z,charge,charge,446.38,13.25,433.13,usd,ch_0013,po_0003,,Lakeside Print Shop,,Invoice 6820
+txn_0016,2026-11-15T15:00:00Z,charge,charge,1859.77,54.23,1805.54,usd,ch_0014,po_0003,,Valley Forge Plumbing,,Invoice 2169
+txn_0017,2026-11-17T15:00:00Z,charge,charge,1931.36,56.31,1875.05,usd,ch_0015,po_0003,,Harborview Florists,,Invoice 3677
+txn_0018,2026-11-16T15:00:00Z,charge,charge,727.65,21.40,706.25,usd,ch_0016,po_0003,,Upland Garden Supply,,Invoice 4598
+txn_0019,2026-11-13T15:00:00Z,charge,charge,620.43,18.29,602.14,usd,ch_0017,po_0003,,Bluefin Logistics,,Invoice 6168
+txn_0020,2026-11-15T15:00:00Z,charge,charge,193.50,5.91,187.59,usd,ch_0018,po_0003,,Granite Peak Labs,,Invoice 6155
+txn_0021,2026-11-18T20:00:00Z,payout,payout,-5609.70,0.00,-5609.70,usd,po_0003,po_0003,2026-11-20,,,STRIPE PAYOUT
+txn_0022,2026-11-24T15:00:00Z,charge,charge,1705.19,49.75,1655.44,usd,ch_0019,po_0004,,Oakbrook Tutoring,,Invoice 3340
+txn_0023,2026-11-22T15:00:00Z,charge,charge,666.51,19.63,646.88,usd,ch_0020,po_0004,,Yellowstone Tours,,Invoice 9830
+txn_0024,2026-11-25T15:00:00Z,charge,charge,1143.11,33.45,1109.66,usd,ch_0021,po_0004,,Silver Birch Yoga,,Invoice 7543
+txn_0025,2026-11-22T15:00:00Z,charge,charge,382.62,11.40,371.22,usd,ch_0022,po_0004,,Quarry Hill Brewing,,Invoice 9085
+txn_0026,2026-11-21T15:00:00Z,charge,charge,307.43,9.22,298.21,usd,ch_0023,po_0004,,Ember Lane Studio,,Invoice 3621
+txn_0027,2026-11-25T15:00:00Z,charge,charge,186.53,5.71,180.82,usd,ch_0024,po_0004,,Maple & Moss Interiors,,Invoice 7252
+txn_0028,2026-11-26T20:00:00Z,payout,payout,-4262.23,0.00,-4262.23,usd,po_0004,po_0004,2026-11-28,,,STRIPE PAYOUT
+txn_0029,2026-11-07T15:00:00Z,charge,charge,662.56,19.51,643.05,usd,ch_0025,po_0005,,Alder Creek Bakery,,Card payment
+txn_0030,2026-11-09T20:00:00Z,payout,payout,-643.05,0.00,-643.05,usd,po_0005,po_0005,2026-11-11,,,STRIPE PAYOUT
+txn_0031,2026-11-10T15:00:00Z,charge,charge,870.66,24.83,845.83,usd,ch_0026,po_0006,,Yellowstone Tours,,Card payment
+txn_0032,2026-11-12T20:00:00Z,payout,payout,-845.83,0.00,-845.83,usd,po_0006,po_0006,2026-11-14,,,STRIPE PAYOUT
+txn_0033,2026-11-27T15:00:00Z,charge,charge,275.07,8.28,266.79,usd,ch_0027,po_0007,,Valley Forge Plumbing,,Card payment
+txn_0034,2026-11-28T15:00:00Z,charge,charge,779.85,22.92,756.93,usd,ch_0028,po_0007,,Redwood Robotics,,Card payment
+txn_0035,2026-11-29T20:00:00Z,payout,payout,-1023.72,0.00,-1023.72,usd,po_0007,po_0007,2026-12-01,,,STRIPE PAYOUT
+txn_0036,2026-10-26T15:00:00Z,charge,charge,592.09,17.47,574.62,usd,ch_0029,po_0008,,Ironleaf Consulting,,Card payment
+txn_0037,2026-10-27T15:00:00Z,charge,charge,520.06,15.38,504.68,usd,ch_0030,po_0008,,Kestrel Analytics,,Card payment
+txn_0038,2026-10-30T15:00:00Z,payout,payout,-1079.30,0.00,-1079.30,usd,po_0008,po_0008,2026-11-01,,,STRIPE PAYOUT
+txn_0039,2026-11-18T15:00:00Z,charge,charge,223.10,6.77,216.33,usd,ch_0031,po_0009,,Juniper Row Cafe,,Card payment
+txn_0040,2026-11-19T15:00:00Z,charge,charge,434.92,12.91,422.01,usd,ch_0032,po_0009,,Umbrella Health,,"Card payment, contact ops@umbrella-health.example or +1 (555) 010-7788, ref 48213977"
+txn_0041,2026-11-20T20:00:00Z,payout,payout,-638.34,0.00,-638.34,usd,po_0009,po_0009,2026-11-22,,,STRIPE PAYOUT
+txn_0042,2026-11-03T15:00:00Z,charge,charge,103.20,3.20,100.00,usd,ch_0033,po_0010,,Oakbrook Tutoring,,Card payment
+txn_0043,2026-11-04T15:00:00Z,charge,charge,87.77,2.77,85.00,usd,ch_0034,po_0011,,Alder Creek Bakery,,Card payment
+txn_0044,2026-11-05T20:00:00Z,payout,payout,-100.00,0.00,-100.00,usd,po_0010,po_0010,2026-11-07,,,STRIPE PAYOUT
+txn_0045,2026-11-05T20:30:00Z,payout,payout,-85.00,0.00,-85.00,usd,po_0011,po_0011,2026-11-07,,,STRIPE PAYOUT
+txn_0046,2026-11-02T15:00:00Z,charge,charge,773.23,22.72,750.51,usd,ch_0035,po_0012,,Yellowstone Tours,,Card payment
+txn_0047,2026-11-03T20:00:00Z,payout,payout,-750.51,0.00,-750.51,usd,po_0012,po_0012,2026-11-05,,,STRIPE PAYOUT
+txn_0048,2026-11-14T15:00:00Z,charge,charge,692.42,19.81,672.61,usd,ch_0036,po_0013,,Quarry Hill Brewing,,Card payment
+txn_0049,2026-11-15T15:00:00Z,charge,charge,692.42,19.81,672.61,usd,ch_0037,po_0014,,Zephyr Cycles,,Card payment
+txn_0050,2026-11-16T20:00:00Z,payout,payout,-672.61,0.00,-672.61,usd,po_0013,po_0013,2026-11-18,,,STRIPE PAYOUT
+txn_0051,2026-11-17T20:00:00Z,payout,payout,-672.61,0.00,-672.61,usd,po_0014,po_0014,2026-11-19,,,STRIPE PAYOUT
+txn_0052,2026-11-27T15:00:00Z,charge,charge,317.08,9.50,307.58,usd,ch_0038,po_0015,,Quarry Hill Brewing,,Card payment
+txn_0053,2026-12-01T03:30:00Z,charge,charge,269.73,8.12,261.61,usd,ch_0039,po_0015,,Upland Garden Supply,,Card payment
+txn_0054,2026-12-01T04:00:00Z,payout,payout,-569.19,0.00,-569.19,usd,po_0015,po_0015,2026-12-03,,,STRIPE PAYOUT
+txn_0055,2026-11-20T15:00:00Z,charge,charge,491.17,14.54,476.63,usd,ch_0040,po_0016,,Upland Garden Supply,,Card payment
+txn_0056,2026-11-21T15:00:00Z,charge,charge,765.40,22.50,742.90,usd,ch_0041,po_0016,,Tidewater Charters,,Card payment
+txn_0057,2026-11-23T20:00:00Z,payout,payout,-1219.53,0.00,-1219.53,usd,po_0016,po_0016,2026-11-25,,,STRIPE PAYOUT
+txn_0058,2026-11-21T15:00:00Z,charge,charge,360.71,10.76,349.95,usd,ch_0042,po_0017,,Ember Lane Studio,,Card payment
+txn_0059,2026-11-22T15:00:00Z,charge,charge,590.09,17.41,572.68,usd,ch_0043,po_0017,,Zephyr Cycles,,Card payment
+txn_0060,2026-11-24T20:00:00Z,payout,payout,-922.63,0.00,-922.63,usd,po_0017,po_0017,2026-11-26,,,STRIPE PAYOUT
+txn_0061,2026-11-13T15:00:00Z,charge,charge,505.87,14.97,490.90,usd,ch_0044,po_0018,,Redwood Robotics,,Card payment
+txn_0062,2026-11-14T15:00:00Z,charge,charge,747.57,21.98,725.59,usd,ch_0045,po_0018,,Alder Creek Bakery,,Card payment
+txn_0063,2026-11-16T15:00:00Z,refund,refund,-252.94,-7.34,-245.60,usd,re_0001,po_0018,,Redwood Robotics,,Customer refund
+txn_0064,2026-11-18T20:00:00Z,payout,payout,-970.89,0.00,-970.89,usd,po_0018,po_0018,2026-11-20,,,STRIPE PAYOUT
+txn_0065,2026-11-22T15:00:00Z,charge,charge,992.52,29.08,963.44,usd,ch_0046,po_0019,,Kestrel Analytics,,Card payment
+txn_0066,2026-11-23T15:00:00Z,refund,refund,-70.02,0.00,-70.02,usd,re_0002,po_0019,,Kestrel Analytics,,Customer refund
+txn_0067,2026-11-24T15:00:00Z,adjustment,dispute,-100.00,15.00,-115.00,usd,dp_0001,po_0019,,Alder Creek Bakery,,Chargeback with dispute fee
+txn_0068,2026-11-25T20:00:00Z,payout,payout,-778.42,0.00,-778.42,usd,po_0019,po_0019,2026-11-27,,,STRIPE PAYOUT
+txn_0069,2026-11-14T15:00:00Z,charge,charge,296.62,8.90,287.72,usd,ch_0047,po_0020,,Globex Corporation,,Card payment
+txn_0070,2026-11-15T15:00:00Z,charge,charge,387.93,11.55,376.38,usd,ch_0048,po_0020,,Lakeside Print Shop,INV-0001,Invoice INV-0001 part 1
+txn_0071,2026-11-16T15:00:00Z,charge,charge,372.52,11.10,361.42,usd,ch_0049,po_0020,,Lakeside Print Shop,INV-0001,Invoice INV-0001 part 2
+txn_0072,2026-11-17T15:00:00Z,charge,charge,200.00,6.10,193.90,usd,ch_0050,po_0020,,Juniper Row Cafe,INV-0002,Invoice INV-0002 deposit
+txn_0073,2026-11-18T15:00:00Z,charge,charge,463.85,13.75,450.10,usd,ch_0051,po_0020,,Bluefin Logistics,,Card payment
+txn_0074,2026-11-19T15:00:00Z,charge,charge,465.71,13.81,451.90,usd,ch_0052,po_0020,,Initech Solutions,,Card payment
+txn_0075,2026-11-21T20:00:00Z,payout,payout,-2121.42,0.00,-2121.42,usd,po_0020,po_0020,2026-11-23,,,STRIPE PAYOUT

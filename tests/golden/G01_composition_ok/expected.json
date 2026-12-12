@@ -1,0 +1,23 @@
+{
+  "case": "G01_composition_ok",
+  "acceptance": ["A2-1"],
+  "description": "Charge gross 100.00, fee 3.00, net 97.00 in payout po_C1. The principal matches the ledger Payment by key, the fee group matches the ledger Expense, the payout matches the bank line by key, and the composition check passes - all at once.",
+  "components": [
+    {"id": "processor:txn_c1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-10", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "charge", "diff": "", "flags": []},
+    {"id": "processor:txn_c1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-10", "amount": "3.00", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []},
+    {"id": "processor:txn_pc1#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-12", "amount": "-97.00", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "bank:BK001", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-13", "amount": "97.00", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout", "diff": "", "flags": []},
+    {"id": "ledger:LE001", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-10", "amount": "100.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "charge", "diff": "", "flags": []},
+    {"id": "ledger:LE002", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-12", "amount": "-3.00", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees", "diff": "", "flags": []}
+  ],
+  "exceptions": [],
+  "summary": {
+    "counts_by_status": {"MATCHED_EXACT": 4, "MATCHED_GROUP": 2},
+    "exceptions": {"count": 0, "by_type": {}, "net_diff": "0.00", "abs_diff": "0.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pc1#payout", "member_count": 1, "member_net_sum": "97.00", "payout_amount": "-97.00", "diff": "0.00", "result": "PASS"}
+    ]}
+  }
+}

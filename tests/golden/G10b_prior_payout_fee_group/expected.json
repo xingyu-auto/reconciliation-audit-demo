@@ -1,0 +1,28 @@
+{
+  "case": "G10b_prior_payout_fee_group",
+  "acceptance": ["A2-3", "contract-v1.4"],
+  "description": "Contract v1.4 4.7, other side: po_W1 is created 2026-10-29 (prior period, inside the 7-day lookback) with October members, its fee is not booked and no bank line of this period uses it. Everything about it is out of period: payout, principals and the whole fee group -> OUT_OF_PERIOD (PRE-5), no exception, no composition item (only in-period payouts are checked). po_N1 is an ordinary fully matched control.",
+  "components": [
+    {"id": "processor:txn_w1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-10-26", "amount": "120.00", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_w1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-10-26", "amount": "3.78", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_w2#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-10-27", "amount": "40.00", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_w2#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-10-27", "amount": "1.46", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_pw#payout", "layer": "bank", "kind": "payout", "local_date": "2026-10-29", "amount": "-154.76", "status": "OUT_OF_PERIOD", "rule": "PRE-5", "group": null, "diff": "", "flags": []},
+    {"id": "processor:txn_n1#principal", "layer": "ledger", "kind": "principal", "local_date": "2026-11-10", "amount": "80.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "n1", "diff": "", "flags": []},
+    {"id": "processor:txn_n1#fee", "layer": "ledger", "kind": "fee", "local_date": "2026-11-10", "amount": "2.62", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees_n", "diff": "", "flags": []},
+    {"id": "processor:txn_pn#payout", "layer": "bank", "kind": "payout", "local_date": "2026-11-12", "amount": "-77.38", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout_n", "diff": "", "flags": []},
+    {"id": "bank:BK802", "layer": "bank", "kind": "bank_line", "local_date": "2026-11-13", "amount": "77.38", "status": "MATCHED_EXACT", "rule": "L1-1", "group": "payout_n", "diff": "", "flags": []},
+    {"id": "ledger:LE801", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-10", "amount": "80.00", "status": "MATCHED_EXACT", "rule": "L2-1", "group": "n1", "diff": "", "flags": []},
+    {"id": "ledger:LE802", "layer": "ledger", "kind": "ledger_entry", "local_date": "2026-11-12", "amount": "-2.62", "status": "MATCHED_GROUP", "rule": "L2-3", "group": "fees_n", "diff": "", "flags": []}
+  ],
+  "exceptions": [],
+  "summary": {
+    "counts_by_status": {"MATCHED_EXACT": 4, "MATCHED_GROUP": 2, "OUT_OF_PERIOD": 5},
+    "exceptions": {"count": 0, "by_type": {}, "net_diff": "0.00", "abs_diff": "0.00"},
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {"checked": 1, "failed": 0, "items": [
+      {"payout_component": "processor:txn_pn#payout", "member_count": 1, "member_net_sum": "77.38", "payout_amount": "-77.38", "diff": "0.00", "result": "PASS"}
+    ]}
+  }
+}

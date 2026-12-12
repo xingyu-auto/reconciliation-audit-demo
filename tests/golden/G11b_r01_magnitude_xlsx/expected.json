@@ -1,0 +1,186 @@
+{
+  "case": "G11b_r01_magnitude_xlsx",
+  "acceptance": [
+    "R01"
+  ],
+  "description": "contract-v1.6 1A-R01 for XLSX cells: LY3 amount is the float 1e30, LY4 the int 10^15 and LY5 the int 10^13 (the USD cap) -> INVALID_RECORD (PRE-1), amount empty, date kept; the 100/3/97 flow around them reconciles normally. ledger.xlsx is built by build_golden_xlsx.py.",
+  "components": [
+    {
+      "id": "processor:txn_y1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-05",
+      "amount": "100.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "y1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_y1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-05",
+      "amount": "3.00",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_py#payout",
+      "layer": "bank",
+      "kind": "payout",
+      "local_date": "2026-11-06",
+      "amount": "-97.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "bank:BKY1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-11-08",
+      "amount": "97.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L1-1",
+      "group": "payout",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LY1",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-05",
+      "amount": "100.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "y1",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LY2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-06",
+      "amount": "-3.00",
+      "status": "MATCHED_GROUP",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LY3",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-09",
+      "amount": "",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LY4",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-09",
+      "amount": "",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LY5",
+      "layer": "none",
+      "kind": "",
+      "local_date": "2026-11-09",
+      "amount": "",
+      "status": "INVALID_RECORD",
+      "rule": "PRE-1",
+      "group": null,
+      "diff": "",
+      "flags": []
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "ledger:LY3"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "ledger:LY4"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    },
+    {
+      "type": "INVALID_RECORD",
+      "layer": "none",
+      "rule": "PRE-1",
+      "component_ids": [
+        "ledger:LY5"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": null
+    }
+  ],
+  "summary": {
+    "counts_by_status": {
+      "INVALID_RECORD": 3,
+      "MATCHED_EXACT": 4,
+      "MATCHED_GROUP": 2
+    },
+    "exceptions": {
+      "count": 3,
+      "by_type": {
+        "INVALID_RECORD": 3
+      },
+      "net_diff": "0.00",
+      "abs_diff": "0.00"
+    },
+    "invalid_record_count": 3,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 1,
+      "failed": 0,
+      "items": [
+        {
+          "payout_component": "processor:txn_py#payout",
+          "member_count": 1,
+          "member_net_sum": "97.00",
+          "payout_amount": "-97.00",
+          "diff": "0.00",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

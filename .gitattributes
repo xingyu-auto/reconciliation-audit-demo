@@ -1,0 +1,8 @@
+# Byte-exact files: tests and the demo compare these bytes, keep LF and never convert.
+data/demo/** -text
+tests/golden/**/*.csv -text
+tests/fixtures/**/*.csv -text
+samples/** -text
+*.xlsx binary
+*.png binary
+*.mp4 binary

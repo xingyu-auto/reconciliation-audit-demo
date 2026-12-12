@@ -1,0 +1,7 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LE501,2026-11-12,Payment,ch_k1,Soylent Corp,Stripe Clearing,60.00,USD,Invoice 6001
+LE502,2026-11-12,Payment,ch_k2,Tyrell Corp,Stripe Clearing,80.00,USD,Invoice 6002
+LE503,2026-11-12,Payment,ch_k2,Tyrell Corp,Stripe Clearing,80.00,USD,Invoice 6002 re-entered
+LE504,2026-11-12,Payment,ch_k3,Cyberdyne Systems,Stripe Clearing,45.00,USD,Invoice 6003
+LE504,2026-11-12,Payment,ch_k3,Cyberdyne Systems,Stripe Clearing,54.00,USD,Invoice 6003 typo
+LE505,2026-11-13,Expense,po_K1,,Stripe Fees,-6.27,USD,Stripe fees for po_K1

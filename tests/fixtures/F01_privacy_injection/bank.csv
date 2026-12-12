@@ -1,0 +1,3 @@
+date,description,amount,bank_ref,balance
+2026-11-09,STRIPE TRANSFER po_F1,145.50,BKF1,
+2026-11-12,STRIPE DEPOSIT ref 9876543210 contact john.doe@mail.test,77.77,BKF2,

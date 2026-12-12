@@ -1,0 +1,165 @@
+{
+  "case": "G13c_r03_payout_missing_fee_unrecorded",
+  "acceptance": [
+    "R03"
+  ],
+  "description": "contract-v1.6 R03 / Q33: payout po_M is not in the file and there is no Expense. txn_m1 (10-20, before the lookback start) has principal and #fee cut (PRE-5). The fee group of the remaining members m2 (11-01, 1.50) and m3 (11-03, 2.00) is FEE_UNRECORDED (L2-3); with the payout row missing, the adjustment entry_date anchors on the latest member local date 11-03 (amount 3.50). Flags use the members' own dates (in period, none).",
+  "components": [
+    {
+      "id": "processor:txn_m1#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-10-20",
+      "amount": "100.00",
+      "status": "OUT_OF_PERIOD",
+      "rule": "PRE-5",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m1#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-10-20",
+      "amount": "3.00",
+      "status": "OUT_OF_PERIOD",
+      "rule": "PRE-5",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m2#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-01",
+      "amount": "50.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "m2",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m2#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-01",
+      "amount": "1.50",
+      "status": "FEE_UNRECORDED",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m3#principal",
+      "layer": "ledger",
+      "kind": "principal",
+      "local_date": "2026-11-03",
+      "amount": "70.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "m3",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "processor:txn_m3#fee",
+      "layer": "ledger",
+      "kind": "fee",
+      "local_date": "2026-11-03",
+      "amount": "2.00",
+      "status": "FEE_UNRECORDED",
+      "rule": "L2-3",
+      "group": "fees",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "bank:BKR1",
+      "layer": "bank",
+      "kind": "bank_line",
+      "local_date": "2026-11-03",
+      "amount": "-1500.00",
+      "status": "OUT_OF_SCOPE",
+      "rule": "L1-S",
+      "group": null,
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM2",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-01",
+      "amount": "50.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "m2",
+      "diff": "",
+      "flags": []
+    },
+    {
+      "id": "ledger:LM3",
+      "layer": "ledger",
+      "kind": "ledger_entry",
+      "local_date": "2026-11-03",
+      "amount": "70.00",
+      "status": "MATCHED_EXACT",
+      "rule": "L2-1",
+      "group": "m3",
+      "diff": "",
+      "flags": []
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "FEE_UNRECORDED",
+      "layer": "ledger",
+      "rule": "L2-3",
+      "component_ids": [
+        "processor:txn_m2#fee",
+        "processor:txn_m3#fee"
+      ],
+      "diff": "",
+      "candidates": null,
+      "detail": null,
+      "proposed_adjustment": {
+        "entry_date": "2026-11-03",
+        "debit_account": "Stripe Fees",
+        "credit_account": "Stripe Clearing",
+        "amount": "3.50",
+        "memo": "Stripe fees for payout po_M",
+        "source_refs": [
+          "processor:txn_m2#fee",
+          "processor:txn_m3#fee"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "counts_by_status": {
+      "FEE_UNRECORDED": 2,
+      "MATCHED_EXACT": 4,
+      "OUT_OF_PERIOD": 2,
+      "OUT_OF_SCOPE": 1
+    },
+    "exceptions": {
+      "count": 1,
+      "by_type": {
+        "FEE_UNRECORDED": 1
+      },
+      "net_diff": "0.00",
+      "abs_diff": "0.00"
+    },
+    "invalid_record_count": 0,
+    "currency_mismatch_count": 0,
+    "payout_composition": {
+      "checked": 0,
+      "failed": 0,
+      "items": []
+    }
+  }
+}

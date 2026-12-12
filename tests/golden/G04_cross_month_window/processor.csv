@@ -1,0 +1,7 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_o1,2026-11-01T03:00:00Z,charge,charge,30.00,1.17,28.83,usd,ch_o1,,,Acme Supply,INV-3000,Prior period charge
+txn_s1,2026-11-01T05:00:00Z,charge,charge,20.00,0.88,19.12,usd,ch_s1,po_Y1,,Umbrella Corp,INV-3001,Invoice 3001
+txn_y1,2026-11-28T15:00:00Z,charge,charge,200.00,6.10,193.90,usd,ch_y1,po_Y1,,Umbrella Corp,INV-3002,Invoice 3002
+txn_py,2026-11-29T15:00:00Z,payout,payout,-213.02,0.00,-213.02,usd,po_Y1,po_Y1,2026-12-01,,,STRIPE PAYOUT
+txn_x1,2026-12-01T03:30:00Z,charge,charge,50.00,1.75,48.25,usd,ch_x1,po_X1,,Initrode,INV-3003,Invoice 3003
+txn_px,2026-12-01T04:30:00Z,payout,payout,-48.25,0.00,-48.25,usd,po_X1,po_X1,2026-12-03,,,STRIPE PAYOUT

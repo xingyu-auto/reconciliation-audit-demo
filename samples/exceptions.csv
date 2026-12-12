@@ -1,0 +1,21 @@
+exception_id,exception_type,layer,rule,component_ids,diff,candidates,proposed_adjustment,detail
+EX-15946d1c8c7f,MISSING_IN_PROCESSOR,ledger,L2-R,ledger:LE-0069,,,,
+EX-1e9f0a25d803,MISSING_IN_LEDGER,ledger,L2-R,processor:txn_0040#principal,,,,
+EX-4b1207dd9ae7,AMBIGUOUS,bank,L1-2,bank:BR-0013;bank:BR-0014;processor:txn_0050#payout;processor:txn_0051#payout,,,,
+EX-54410e224214,REFUND_UNRECORDED,ledger,L2-R,processor:txn_0066#principal,,,"{""amount"":""70.02"",""credit_account"":""Stripe Clearing"",""debit_account"":""Sales Refunds"",""entry_date"":""2026-11-23"",""memo"":""Refund re_0002"",""source_refs"":[""processor:txn_0066#principal""]}",
+EX-6a96b7786e3a,AMOUNT_MISMATCH,bank,L1-1,bank:BR-0010;processor:txn_0044#payout,-15.00,,,
+EX-780abedf55bc,DUPLICATE,none,PRE-3,ledger:LE-0066,,,,"{""duplicate_of"":""ledger:LE-0065""}"
+EX-859a8ca7f1d6,PARTIAL_PAYMENT,ledger,L2-2,ledger:LE-0064;processor:txn_0072#principal,300.00,,,
+EX-9173e446663d,WINDOW_INCOMPLETE,bank,L1-R,processor:txn_0054#payout,,,,
+EX-9fdb6d28bc91,TIMING_CUTOFF,ledger,L2-1,ledger:LE-0034;processor:txn_0034#principal,,,,
+EX-bc675fbde38d,MISSING_IN_LEDGER,ledger,L2-R,processor:txn_0074#principal,,"[{""component_id"":""ledger:LE-0067"",""score"":97}]",,
+EX-bf4146255d57,INVALID_RECORD,none,PRE-1,ledger:LE-0071,,,,
+EX-ca47efa2caed,AMOUNT_MISMATCH,ledger,L2-3,ledger:LE-0055;processor:txn_0058#fee;processor:txn_0059#fee,1.00,,,
+EX-d5437305a678,MISSING_IN_BANK,bank,L1-R,processor:txn_0041#payout,,,,
+EX-d568192c33f3,DUPLICATE,bank,PRE-2,bank:BR-0012,,,,"{""copies"":2}"
+EX-db6c4b7bcae4,CURRENCY_MISMATCH,none,PRE-4,ledger:LE-0070,,,,
+EX-db767a65001f,MISSING_IN_PROCESSOR,bank,L1-R,bank:BR-0009,,,,
+EX-dd255dd3a1b2,ID_CONFLICT,none,PRE-2,ledger:LE-0072~5fcb963e;ledger:LE-0072~a5ac4b7d,,,,"{""rows"":2}"
+EX-e159388a8f62,MISSING_IN_PROCESSOR,ledger,L2-R,ledger:LE-0067,,"[{""component_id"":""processor:txn_0074#principal"",""score"":97}]",,
+EX-e336106b4d62,FEE_UNRECORDED,ledger,L2-3,processor:txn_0055#fee;processor:txn_0056#fee,,,"{""amount"":""37.04"",""credit_account"":""Stripe Clearing"",""debit_account"":""Stripe Fees"",""entry_date"":""2026-11-23"",""memo"":""Stripe fees for payout po_0016"",""source_refs"":[""processor:txn_0055#fee"",""processor:txn_0056#fee""]}",
+EX-edd81120739f,DISPUTE_UNRECORDED,ledger,L2-R,processor:txn_0067#dispute,,,"{""amount"":""115.00"",""credit_account"":""Stripe Clearing"",""debit_account"":""Chargeback Losses"",""entry_date"":""2026-11-24"",""memo"":""Dispute dp_0001: amount 100.00 + fee 15.00"",""source_refs"":[""processor:txn_0067#dispute""]}",

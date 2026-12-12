@@ -1,0 +1,6 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LM1,2026-11-05,Payment,ch_m1,Big Corp,Stripe Clearing,9999999999999.99,USD,Invoice M1
+LM2,2026-11-06,Expense,po_M1,,Stripe Fees,-3.00,USD,Stripe fees for po_M1
+LM3,2026-11-09,Payment,,Huge Inc,Stripe Clearing,123456789012345678901234567890,USD,30-digit amount
+LM4,2026-11-09,Payment,,Boundary Inc,Stripe Clearing,1000000000000000.00,USD,10^15
+LM5,2026-11-09,Payment,,Edge Inc,Stripe Clearing,10000000000000.00,USD,exactly 10^13

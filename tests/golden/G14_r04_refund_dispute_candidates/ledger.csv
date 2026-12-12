@@ -1,0 +1,6 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LC1,2026-11-09,Payment,ch_c1,Initech Solutions,Stripe Clearing,200.00,USD,Invoice C1
+LE1,2026-11-14,Expense,po_R,,Stripe Fees,-4.80,USD,Stripe fees for po_R
+LR1,2026-11-11,Refund,,Initech Solution,Stripe Clearing,-40.00,USD,refund booked without id
+LR2,2026-11-11,Refund,,Zorg Logistics,Stripe Clearing,-40.00,USD,unrelated refund
+LJ1,2026-11-13,Journal,,Umbrela Health,Stripe Clearing,-115.00,USD,chargeback booked without id

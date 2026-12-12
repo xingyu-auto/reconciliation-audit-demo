@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Reconciliation Review{% endblock %}</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #1f1f1f; }
+    header { background: #1f4e78; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    .meta { background: #eaf1f8; padding: 8px 24px; font-size: 13px; color: #333; border-bottom: 1px solid #d9d9d9; }
+    main { max-width: 1180px; margin: 20px auto; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #d9d9d9; border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+    .card h2 { margin-top: 0; font-size: 16px; color: #1f4e78; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #d9d9d9; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #1f4e78; color: #fff; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .pri-High { background: #ffc7ce; color: #9c0006; }
+    .pri-Medium { background: #ffeb9c; color: #7f6000; }
+    .pri-Low { background: #ededed; color: #333; }
+    .dec-APPROVE_ADJUSTMENT { background: #c6efce; color: #1e6b3a; }
+    .dec-ACCEPT_AS_IS { background: #bdd7ee; color: #1f4e78; }
+    .dec-ESCALATE { background: #ffc7ce; color: #9c0006; }
+    .dec-PENDING { background: #f2f4f8; color: #595959; }
+    .advisor-box { background: #f8fafc; border-left: 4px solid #5b7a99; }
+    .form-row { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    input[type="text"], select, textarea { width: 100%; max-width: 520px; padding: 7px 10px; border: 1px solid #c0c7d0; border-radius: 4px; font-family: inherit; font-size: 13px; box-sizing: border-box; }
+    button { background: #1f4e78; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    .flash { background: #c6efce; color: #1e6b3a; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-weight: 600; }
+    .warn { background: #ffeb9c; color: #7f6000; border: 1px solid #d9b23b; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-weight: 600; }
+    .err { background: #ffc7ce; color: #9c0006; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-weight: 600; }
+    .mono { font-family: Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><a href="/">Reconciliation Exception Review</a></div>
+    <div class="mono">Run: {{ run.run_id[:12] }}</div>
+  </header>
+  <div class="meta">
+    Period: {{ period.start }} to {{ period.end }} ({{ period.timezone }}) |
+    Exceptions: {{ total_exceptions }} |
+    Reviewed: {{ reviewed_count }}
+  </div>
+  <main>
+    {% if source_warnings %}
+    <div class="warn">
+      {% for w in source_warnings %}<div>{{ w }}</div>{% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+entry_id,date,type,ref_no,customer,account,amount,currency,memo
+LM2,2026-11-01,Payment,ch_m2,Vandelay Industries,Stripe Clearing,50.00,USD,Invoice M2
+LM3,2026-11-03,Payment,ch_m3,Kramerica,Stripe Clearing,70.00,USD,Invoice M3

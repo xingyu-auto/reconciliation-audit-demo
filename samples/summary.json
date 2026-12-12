@@ -1,0 +1,296 @@
+{
+  "advisor": {
+    "error": 0,
+    "include_text": false,
+    "invalid": 0,
+    "model": "mock-v1",
+    "prompt_version": "advisor-prompt-v1",
+    "provider": "mock",
+    "requested": 20,
+    "suggested": 20
+  },
+  "by_layer_source": {
+    "bank": {
+      "bank": {
+        "amount": "21240.22",
+        "count": 21
+      },
+      "processor": {
+        "amount": "-31909.52",
+        "count": 20
+      }
+    },
+    "ledger": {
+      "ledger": {
+        "amount": "31812.00",
+        "count": 68
+      },
+      "processor": {
+        "amount": "33854.54",
+        "count": 108
+      }
+    }
+  },
+  "checks": {
+    "payout_composition": {
+      "checked": 19,
+      "failed": 0,
+      "items": [
+        {
+          "diff": "0.00",
+          "member_count": 6,
+          "member_net_sum": "4238.95",
+          "payout_amount": "-4238.95",
+          "payout_component": "processor:txn_0007#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 6,
+          "member_net_sum": "4705.59",
+          "payout_amount": "-4705.59",
+          "payout_component": "processor:txn_0014#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 6,
+          "member_net_sum": "5609.70",
+          "payout_amount": "-5609.70",
+          "payout_component": "processor:txn_0021#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 6,
+          "member_net_sum": "4262.23",
+          "payout_amount": "-4262.23",
+          "payout_component": "processor:txn_0028#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "643.05",
+          "payout_amount": "-643.05",
+          "payout_component": "processor:txn_0030#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "845.83",
+          "payout_amount": "-845.83",
+          "payout_component": "processor:txn_0032#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 2,
+          "member_net_sum": "1023.72",
+          "payout_amount": "-1023.72",
+          "payout_component": "processor:txn_0035#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 2,
+          "member_net_sum": "638.34",
+          "payout_amount": "-638.34",
+          "payout_component": "processor:txn_0041#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "100.00",
+          "payout_amount": "-100.00",
+          "payout_component": "processor:txn_0044#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "85.00",
+          "payout_amount": "-85.00",
+          "payout_component": "processor:txn_0045#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "750.51",
+          "payout_amount": "-750.51",
+          "payout_component": "processor:txn_0047#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "672.61",
+          "payout_amount": "-672.61",
+          "payout_component": "processor:txn_0050#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 1,
+          "member_net_sum": "672.61",
+          "payout_amount": "-672.61",
+          "payout_component": "processor:txn_0051#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 2,
+          "member_net_sum": "569.19",
+          "payout_amount": "-569.19",
+          "payout_component": "processor:txn_0054#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 2,
+          "member_net_sum": "1219.53",
+          "payout_amount": "-1219.53",
+          "payout_component": "processor:txn_0057#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 2,
+          "member_net_sum": "922.63",
+          "payout_amount": "-922.63",
+          "payout_component": "processor:txn_0060#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 3,
+          "member_net_sum": "970.89",
+          "payout_amount": "-970.89",
+          "payout_component": "processor:txn_0064#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 3,
+          "member_net_sum": "778.42",
+          "payout_amount": "-778.42",
+          "payout_component": "processor:txn_0068#payout",
+          "result": "PASS"
+        },
+        {
+          "diff": "0.00",
+          "member_count": 6,
+          "member_net_sum": "2121.42",
+          "payout_amount": "-2121.42",
+          "payout_component": "processor:txn_0075#payout",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "config_sha256": "3ebfe020f22d14f33f2285ac8df862aa2bbd940eaaf78b0878e98cc58dcfedcd",
+  "contract_version": "contract-v1.6",
+  "counts_by_status": {
+    "AMBIGUOUS": 4,
+    "AMOUNT_MISMATCH": 5,
+    "CURRENCY_MISMATCH": 1,
+    "DISPUTE_UNRECORDED": 1,
+    "DUPLICATE": 1,
+    "FEE_UNRECORDED": 2,
+    "ID_CONFLICT": 2,
+    "INVALID_RECORD": 1,
+    "MATCHED_EXACT": 116,
+    "MATCHED_GROUP": 67,
+    "MATCHED_TOLERANCE": 4,
+    "MISSING_IN_BANK": 1,
+    "MISSING_IN_LEDGER": 2,
+    "MISSING_IN_PROCESSOR": 3,
+    "OUT_OF_PERIOD": 4,
+    "OUT_OF_SCOPE": 2,
+    "PARTIAL_PAYMENT": 2,
+    "REFUND_UNRECORDED": 1,
+    "TIMING_CUTOFF": 2,
+    "WINDOW_INCOMPLETE": 1
+  },
+  "coverage": {
+    "bank_covers_through": "2026-12-01",
+    "ledger_covers_through": "2026-12-03"
+  },
+  "currency_mismatch_count": 1,
+  "exceptions": {
+    "abs_diff": "316.00",
+    "by_type": {
+      "AMBIGUOUS": 1,
+      "AMOUNT_MISMATCH": 2,
+      "CURRENCY_MISMATCH": 1,
+      "DISPUTE_UNRECORDED": 1,
+      "DUPLICATE": 2,
+      "FEE_UNRECORDED": 1,
+      "ID_CONFLICT": 1,
+      "INVALID_RECORD": 1,
+      "MISSING_IN_BANK": 1,
+      "MISSING_IN_LEDGER": 2,
+      "MISSING_IN_PROCESSOR": 3,
+      "PARTIAL_PAYMENT": 1,
+      "REFUND_UNRECORDED": 1,
+      "TIMING_CUTOFF": 1,
+      "WINDOW_INCOMPLETE": 1
+    },
+    "count": 20,
+    "net_diff": "286.00"
+  },
+  "files": {
+    "exceptions_csv_sha256": "a9e666efafa9197f5aa646f04d28df8206b8de632ec3e10d61c82f4d2d202ba2",
+    "results_csv_sha256": "7460d66c3722b8ff6797a444c242a22b48a5ea80efb21f0b464d0fa02bebf723"
+  },
+  "inputs": {
+    "bank": {
+      "path": "data/demo/bank.csv",
+      "rows": 22,
+      "sha256": "f8f0b0b56aadfdb8e786f53411a96d522e9c1df9c2d260c9dacbe27d1f60c176"
+    },
+    "ledger": {
+      "path": "data/demo/ledger.csv",
+      "rows": 73,
+      "sha256": "94e67f5e9bb6237a12c49c93bd283fd06cf6146fb229ca207f77952fd6f18b94"
+    },
+    "processor": {
+      "path": "data/demo/processor.csv",
+      "rows": 75,
+      "sha256": "38509af002e94ef33edc30e213f1648636b3ff63db1eafc00e02f9b7c6020bd8"
+    }
+  },
+  "invalid_record_count": 1,
+  "layers": {
+    "bank": {
+      "cleared_ratio": "0.7692",
+      "exceptions": 9,
+      "matched": 30,
+      "out_of_period": 0,
+      "out_of_scope": 2,
+      "total": 41
+    },
+    "ledger": {
+      "cleared_ratio": "0.9128",
+      "exceptions": 15,
+      "matched": 157,
+      "out_of_period": 4,
+      "out_of_scope": 0,
+      "total": 176
+    },
+    "none": {
+      "exceptions": 5,
+      "total": 5
+    }
+  },
+  "period": {
+    "end": "2026-11-30",
+    "start": "2026-11-01",
+    "timezone": "America/New_York"
+  },
+  "results_digest": "9f34083e614620187a406f292281708fcdaea5199e6021b1fb7e7df9dde827b4",
+  "run_id": "ae39c5167d8e4ea69259888a71a3355d"
+}

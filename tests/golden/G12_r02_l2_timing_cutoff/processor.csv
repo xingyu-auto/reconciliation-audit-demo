@@ -1,0 +1,9 @@
+id,created,type,reporting_category,amount,fee,net,currency,source_id,payout_id,arrival_date,customer_name,invoice_ref,description
+txn_g1,2026-11-28T15:00:00Z,charge,charge,60.00,2.00,58.00,usd,ch_g1,po_G,,Wayne Enterprises,INV-G,Invoice G part 1
+txn_g2,2026-11-29T15:00:00Z,charge,charge,40.00,1.00,39.00,usd,ch_g2,po_G,,Wayne Enterprises,INV-G,Invoice G part 2
+txn_h1,2026-11-30T15:00:00Z,charge,charge,75.00,2.50,72.50,usd,ch_h1,po_G,,Hooli Inc,,Card payment
+txn_p1,2026-11-27T15:00:00Z,charge,charge,20.00,0.80,19.20,usd,ch_p1,po_G,,Stark Industries,INV-P,Invoice P part 1
+txn_p2,2026-11-27T16:00:00Z,charge,charge,10.00,0.50,9.50,usd,ch_p2,po_G,,Stark Industries,INV-P,Invoice P part 2
+txn_pg,2026-11-30T20:00:00Z,payout,payout,-198.20,0.00,-198.20,usd,po_G,po_G,2026-12-02,,,STRIPE PAYOUT
+txn_k1,2026-11-26T15:00:00Z,charge,charge,200.00,6.10,193.90,usd,ch_k1,po_K,,Oscorp,INV-K,Invoice K
+txn_pk,2026-11-30T21:00:00Z,payout,payout,-193.90,0.00,-193.90,usd,po_K,po_K,2026-12-02,,,STRIPE PAYOUT

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Exceptions - Run {{ run.run_id[:8] }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Exceptions Queue</h2>
+  <form method="get" action="/" style="margin-bottom: 14px; display: flex; gap: 10px; align-items: center;">
+    <label for="status" style="margin: 0;">Filter by type:</label>
+    <select id="status" name="status" style="width: 240px;">
+      <option value="">All types ({{ total_exceptions }})</option>
+      {% for t in exception_types %}
+      <option value="{{ t }}" {% if selected_type == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+    {% if selected_type %}<a href="/" style="font-size: 13px;">Clear</a>{% endif %}
+  </form>
+  <table>
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Exception ID</th>
+        <th>Type</th>
+        <th>Layer</th>
+        <th>Rule</th>
+        <th>Diff</th>
+        <th>Adjustment</th>
+        <th>Latest Decision</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in exceptions %}
+      <tr>
+        <td><span class="badge pri-{{ e.priority }}">{{ e.priority }}</span></td>
+        <td class="mono"><a href="/exceptions/{{ e.exception_id }}">{{ e.exception_id }}</a></td>
+        <td>{{ e.exception_type }}</td>
+        <td>{{ e.layer }}</td>
+        <td>{{ e.rule }}</td>
+        <td class="mono">{{ e.diff or "-" }}</td>
+        <td class="mono">{{ e.proposed_adjustment.amount if e.proposed_adjustment else "-" }}</td>
+        <td>
+          {% if e.latest_review %}
+          <span class="badge dec-{{ e.latest_review.decision }}">{{ e.latest_review.decision }}</span>
+          <div style="font-size: 11px; color: #555;">by {{ e.latest_review.reviewer }} (seq {{ e.latest_review.seq }})</div>
+          {% else %}
+          <span class="badge dec-PENDING">PENDING</span>
+          {% endif %}
+        </td>
+        <td><a href="/exceptions/{{ e.exception_id }}">Inspect</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9" style="text-align: center; color: #666;">No exceptions match the filter.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
